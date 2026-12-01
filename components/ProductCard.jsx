@@ -1,6 +1,6 @@
 // components/ProductCard.jsx
 import Link from "next/link";
-import { formatPrice, isLightImage } from "../data/products";
+import { formatPrice, isLightImage, isCoverImage } from "../data/products";
 
 export function ProductImage({ product, className = "" }) {
   const src = product.images && product.images[0];
@@ -10,7 +10,8 @@ export function ProductImage({ product, className = "" }) {
         src={src}
         alt={product.name}
         className={[
-          "w-full h-full object-contain p-4",
+          "w-full h-full",
+          isCoverImage(src) ? "object-cover" : "object-contain p-4",
           isLightImage(src) ? "bg-white" : "bg-white/[0.03]",
           className,
         ].join(" ")}
@@ -36,7 +37,7 @@ export default function ProductCard({ product }) {
       href={`/shop/${product.slug}`}
       className="vx-card overflow-hidden flex flex-col transition hover:border-white/30"
     >
-      <div className="aspect-[4/3]">
+      <div className="aspect-square">
         <ProductImage product={product} />
       </div>
       <div className="p-6 flex-1 flex flex-col">

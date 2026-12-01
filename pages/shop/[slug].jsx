@@ -9,6 +9,7 @@ import {
   formatPrice,
   isBuyable,
   isLightImage,
+  isCoverImage,
   SHIPPING,
 } from "../../data/products";
 
@@ -92,13 +93,14 @@ export default function ProductPage({ product }) {
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* IMAGES */}
             <div>
-              <div className="vx-card overflow-hidden aspect-[4/3]">
+              <div className="vx-card overflow-hidden aspect-square">
                 {images.length > 0 ? (
                   <img
                     src={images[activeImage]}
                     alt={product.name}
                     className={[
-                      "w-full h-full object-contain p-6",
+                      "w-full h-full",
+                      isCoverImage(images[activeImage]) ? "object-cover" : "object-contain p-6",
                       isLightImage(images[activeImage]) ? "bg-white" : "",
                     ].join(" ")}
                   />
@@ -122,7 +124,8 @@ export default function ProductPage({ product }) {
                         src={src}
                         alt=""
                         className={[
-                          "w-full h-full object-contain p-1",
+                          "w-full h-full",
+                          isCoverImage(src) ? "object-cover" : "object-contain p-1",
                           isLightImage(src) ? "bg-white" : "",
                         ].join(" ")}
                       />

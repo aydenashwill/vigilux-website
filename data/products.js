@@ -17,6 +17,13 @@ export const SHIPPING = {
 // so black parts stay visible on the dark site.
 export const LIGHT_BG_IMAGES = [];
 
+// Finished studio renders with their own background. They fill the whole tile.
+export const COVER_IMAGES = ["/images/sidecar/kit-studio-render.webp"];
+
+export function isCoverImage(src) {
+  return COVER_IMAGES.includes(src);
+}
+
 export function isLightImage(src) {
   return LIGHT_BG_IMAGES.includes(src);
 }
@@ -29,7 +36,7 @@ export const products = [
     price: 3500,
     status: "available",
     category: "Kits",
-    images: ["/images/sidecar/kit-on-holster.png", "/images/sidecar/kit-parts.png"],
+    images: ["/images/sidecar/kit-studio-render.webp", "/images/sidecar/kit-parts.png"],
     learnMore: "/sidecar-kit",
     guide: "/docs/sidecar-kit-install-guide.pdf",
     description:
