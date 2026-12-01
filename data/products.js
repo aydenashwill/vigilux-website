@@ -59,21 +59,36 @@ export const products = [
     category: "Holsters",
     images: ["/images/products/iwb-sidecar-holster.png"],
     description:
-      "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your exact pistol setup. For anyone who would rather skip the conversion.",
+      "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your pistol. For anyone who would rather skip the conversion. Don't see your setup? Use the Custom build tab.",
     bullets: [
-      "Built for your specific pistol, light, and optic",
+      "Built for SIG P365 XL, X-Macro, and Fuse, Glock 43X, and Glock 19 and 17",
+      "Light-bearing fits for the TLR-7, TLR-1, and SureFire X300",
+      "Right or left hand",
       "Mag carrier and concealment claw installed",
       "Made to order in Mississippi",
     ],
     options: [
+      {
+        name: "Pistol and light",
+        values: [
+          "SIG P365 XL",
+          "SIG P365 X-Macro",
+          "SIG P365 Fuse",
+          "SIG P365 XL + TLR-7",
+          "SIG P365 X-Macro + TLR-7",
+          "SIG P365 Fuse + TLR-7",
+          "Glock 43X",
+          "Glock 19 + TLR-1",
+          "Glock 17 + TLR-1",
+          "Glock 19 + SureFire X300",
+          "Glock 17 + SureFire X300",
+        ],
+      },
       { name: "Hand", values: ["Right", "Left"] },
       { name: "Color", values: ["Black", "Tan", "Brown"] },
     ],
-    // Free-text questions asked on the Stripe checkout page (max 3 per product).
-    checkoutFields: [
-      { key: "pistol", label: "Pistol make and model" },
-      { key: "lightoptic", label: "Weapon light and optic (or none)" },
-    ],
+    // Shows a "Custom build" tab on the product page that emails a request instead of checking out.
+    customBuild: true,
     leadTime: "Made to order.",
     disclaimer: "",
   },

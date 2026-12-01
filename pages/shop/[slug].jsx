@@ -12,6 +12,10 @@ import {
   SHIPPING,
 } from "../../data/products";
 
+const CONTACT_EMAIL = "aydenashwill@vigilux.co";
+const fieldClass =
+  "mt-2 w-full bg-black border border-white/20 px-4 py-3 text-white placeholder-white/30 focus:border-brand focus:outline-none";
+
 export function getStaticPaths() {
   return {
     paths: products.map((p) => ({ params: { slug: p.slug } })),
@@ -33,6 +37,24 @@ export default function ProductPage({ product }) {
   const [activeImage, setActiveImage] = useState(0);
 
   const buyable = isBuyable(product);
+  const [tab, setTab] = useState("standard");
+  const [custom, setCustom] = useState({ pistol: "", light: "", optic: "", hand: "Right", color: "Black", notes: "" });
+  const showCustom = Boolean(product.customBuild) && tab === "custom";
+  const customReady = custom.pistol.trim().length > 1;
+  const customMailto =
+    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Vigilux Custom Holster Request")}` +
+    `&body=${encodeURIComponent(
+      [
+        "Custom holster request",
+        "",
+        `Pistol make and model: ${custom.pistol}`,
+        `Weapon light: ${custom.light || "None"}`,
+        `Optic: ${custom.optic || "None"}`,
+        `Hand: ${custom.hand}`,
+        `Color: ${custom.color}`,
+        `Notes: ${custom.notes || "None"}`,
+      ].join("\n")
+    )}`;
 
   async function checkout() {
     setBusy(true);
@@ -155,8 +177,123 @@ export default function ProductPage({ product }) {
                 ))}
               </ul>
 
+              {product.customBuild && (
+                <div className="mt-8 grid grid-cols-2 border border-white/15">
+                  {[
+                    ["standard", "Standard fits"],
+                    ["custom", "Custom build"],
+                  ].map(([key, text]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setTab(key)}
+                      className={[
+                        "py-3 text-sm uppercase tracking-[0.16em] transition",
+                        tab === key ? "bg-white text-black font-bold" : "text-white/70 hover:text-white",
+                      ].join(" ")}
+                    >
+                      {text}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {showCustom ? (
+                <div className="mt-6 space-y-4">
+                  <p className="text-white/75 leading-relaxed">
+                    Don&apos;t see your setup? Tell us what you carry. We will
+                    reply with whether we can build it, the price, and the lead
+                    time. Nothing is charged until you approve.
+                  </p>
+                  <label className="block">
+                    <span className="text-sm uppercase tracking-[0.18em] text-white/70">
+                      Pistol make and model
+                    </span>
+                    <input
+                      type="text"
+                      value={custom.pistol}
+                      onChange={(e) => setCustom({ ...custom, pistol: e.target.value })}
+                      placeholder="Example: Springfield Hellcat Pro"
+                      className={fieldClass}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-sm uppercase tracking-[0.18em] text-white/70">
+                      Weapon light
+                    </span>
+                    <input
+                      type="text"
+                      value={custom.light}
+                      onChange={(e) => setCustom({ ...custom, light: e.target.value })}
+                      placeholder="Example: TLR-7 Sub, or none"
+                      className={fieldClass}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-sm uppercase tracking-[0.18em] text-white/70">
+                      Optic
+                    </span>
+                    <input
+                      type="text"
+                      value={custom.optic}
+                      onChange={(e) => setCustom({ ...custom, optic: e.target.value })}
+                      placeholder="Example: Holosun 507K, or none"
+                      className={fieldClass}
+                    />
+                  </label>
+                  <div className="grid grid-cols-2 gap-4">
+                    <label className="block">
+                      <span className="text-sm uppercase tracking-[0.18em] text-white/70">Hand</span>
+                      <select
+                        value={custom.hand}
+                        onChange={(e) => setCustom({ ...custom, hand: e.target.value })}
+                        className={fieldClass}
+                      >
+                        <option>Right</option>
+                        <option>Left</option>
+                      </select>
+                    </label>
+                    <label className="block">
+                      <span className="text-sm uppercase tracking-[0.18em] text-white/70">Color</span>
+                      <select
+                        value={custom.color}
+                        onChange={(e) => setCustom({ ...custom, color: e.target.value })}
+                        className={fieldClass}
+                      >
+                        <option>Black</option>
+                        <option>Tan</option>
+                        <option>Brown</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label className="block">
+                    <span className="text-sm uppercase tracking-[0.18em] text-white/70">
+                      Anything else we should know
+                    </span>
+                    <textarea
+                      rows={3}
+                      value={custom.notes}
+                      onChange={(e) => setCustom({ ...custom, notes: e.target.value })}
+                      className={fieldClass}
+                    />
+                  </label>
+                  {customReady ? (
+                    <a href={customMailto} className="vx-btn vx-btn-primary w-full text-base py-4">
+                      Send custom request
+                    </a>
+                  ) : (
+                    <span className="vx-btn w-full text-base py-4 opacity-50 cursor-not-allowed">
+                      Enter your pistol to continue
+                    </span>
+                  )}
+                  <p className="text-sm text-white/55">
+                    This opens an email to {CONTACT_EMAIL} with your details filled in.
+                  </p>
+                </div>
+              ) : (
+                <>
               {/* OPTIONS */}
-              <div className="mt-8 space-y-4">
+              <div className={product.customBuild ? "mt-6 space-y-4" : "mt-8 space-y-4"}>
                 {product.options.map((opt) => (
                   <label key={opt.name} className="block">
                     <span className="text-sm uppercase tracking-[0.18em] text-white/70">
@@ -221,6 +358,9 @@ export default function ProductPage({ product }) {
                 )}
                 {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
               </div>
+
+                </>
+              )}
 
               <div className="mt-6 text-sm text-white/60 space-y-1">
                 {product.checkoutFields && product.checkoutFields.length > 0 && (
