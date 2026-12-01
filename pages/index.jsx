@@ -5,6 +5,38 @@ import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
 
+const AREAS = [
+  {
+    title: "Thermal ISR",
+    status: "Developmental system",
+    body: "Phoenix Overwatch, a low-SWaP thermal relay payload for small UAS with a rugged viewing and recording workflow.",
+    href: "/phoenix",
+    cta: "Phoenix Overwatch",
+  },
+  {
+    title: "Radios & Comms",
+    status: "In exploration",
+    body: "Radio links and data paths for teams working where commercial networks are thin or absent.",
+  },
+  {
+    title: "Off-Grid Ground Stations",
+    status: "In exploration",
+    body: "Portable, self-powered ground stations for viewing, recording, and relaying data away from infrastructure.",
+  },
+  {
+    title: "Wearable Sensing",
+    status: "Concept",
+    body: "Compact body-worn sensors, including through-wall radar concepts, that add awareness without adding burden.",
+  },
+];
+
+const PRINCIPLES = [
+  ["Working Hardware First", "Build the system, prove it on the bench and in the field, then talk about it."],
+  ["Off-the-Shelf Where It Counts", "Proven components integrated into something better, instead of reinventing parts that already exist."],
+  ["Rapid Integration", "Designed for low-friction installs with standardized interfaces."],
+  ["Production Credibility", "Controlled BOM, traveler, acceptance checklist, and traceability focus."],
+];
+
 export default function Home() {
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -23,7 +55,7 @@ export default function Home() {
         <title>Vigilux</title>
         <meta
           name="description"
-          content="Vigilux builds holsters, mounts, and EDC gear in house, alongside rugged ISR and thermal systems."
+          content="Vigilux is a technology development company: thermal ISR, radios, off-grid ground stations, wearable sensing, and EDC gear, designed and built in house."
         />
       </Head>
 
@@ -70,23 +102,23 @@ export default function Home() {
             </p>
 
             <h1 className="mt-4 max-w-5xl text-4xl font-semibold tracking-tight sm:text-5xl [text-wrap:balance]">
-              Clarity When it Matters
+              Technology Development for the Field
             </h1>
 
             <p className="mt-5 max-w-3xl lg:max-w-4xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
-              Holsters, mounts, and EDC gear built in house, alongside rugged ISR & thermal
-              systems engineered for operators.
+              Vigilux designs, builds, and tests hardware in house: sensors, radios,
+              ground stations, and the gear you carry every day.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/shop" className="vx-btn vx-btn-primary">
-                Shop Gear
-              </Link>
+              <a href="#development" className="vx-btn vx-btn-primary">
+                What We Build
+              </a>
               <Link href="/phoenix" className="vx-btn">
                 Phoenix Overwatch
               </Link>
-              <Link href="/contact" className="vx-btn">
-                Contact
+              <Link href="/shop" className="vx-btn">
+                Shop EDC
               </Link>
             </div>
 
@@ -104,16 +136,66 @@ export default function Home() {
           </div>
         </section>
 
-        {/* GEAR */}
-        <section className="vx-container pt-20 pb-20">
+        {/* DEVELOPMENT AREAS */}
+        <section id="development" className="vx-container pt-20 pb-20 scroll-mt-24">
+          <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
+            What We Build
+          </h2>
+          <p className="mt-3 vx-muted max-w-3xl">
+            One engineer, one bench, and a bias for working hardware. These are
+            the areas Vigilux is developing, with an honest status on each.
+          </p>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            {AREAS.map((a) => (
+              <div key={a.title} className="vx-card p-6 flex flex-col">
+                <div className="flex items-center justify-between gap-4 flex-wrap">
+                  <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                    {a.title}
+                  </div>
+                  <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-white/70">
+                    {a.status}
+                  </span>
+                </div>
+                <p className="mt-3 text-white/75 leading-relaxed flex-1">{a.body}</p>
+                {a.href && (
+                  <Link href={a.href} className="mt-4 text-brand hover:underline">
+                    {a.cta} &rarr;
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* HOW WE WORK */}
+        <section className="vx-container pb-20">
+          <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
+            How We Work
+          </h2>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PRINCIPLES.map(([title, text]) => (
+              <div key={title} className="vx-card p-6">
+                <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                  {title}
+                </div>
+                <p className="mt-3 text-white/75 leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* EDC GEAR */}
+        <section className="vx-container pb-20">
           <div className="flex items-end justify-between gap-6 flex-wrap">
             <div>
               <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-                Gear
+                EDC Gear
               </h2>
               <p className="mt-3 vx-muted max-w-3xl">
-                Holsters, mounts, and EDC gear. Designed, printed, and tested
-                in house. Small batches, made to order.
+                The same bench also turns out holsters, mounts, and carry gear.
+                Designed, printed, and tested in house. Small batches, made to
+                order.
               </p>
             </div>
 
@@ -129,125 +211,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SYSTEMS */}
-        <section className="vx-container pb-8">
-          <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-            Systems
-          </h2>
-          <p className="mt-3 vx-muted max-w-3xl">
-            ISR and thermal relay development work, including Phoenix Overwatch.
-          </p>
-        </section>
-
-        {/* WHY VIGILUX */}
-        <section className="vx-container pb-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Tested Architecture
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Measured validation plan with repeatable demos and documented results.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Rapid Integration
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Designed for low-friction installs with standardized interfaces.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Practical Video Paths
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                CVBS baseline for broad compatibility. IP path as an option where needed.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Production Credibility
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Controlled BOM, traveler, acceptance checklist, and traceability focus.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* AI PREVIEW */}
-        <section className="vx-container pb-24">
-          <div className="flex items-end justify-between gap-6 flex-wrap">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-                AI-Enhanced Capabilities
-              </h2>
-              <p className="mt-3 vx-muted max-w-3xl">
-                Optional operator-assisted analytics under development. Release gated by
-                validation and measured performance targets.
-              </p>
-            </div>
-
-            <Link href="/phoenix#capabilities" className="vx-btn">
-              View Capabilities
-            </Link>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="vx-card overflow-hidden">
-              <img src="/images/ai-preview.png" alt="AI preview" className="w-full h-auto" />
-              <div className="p-6">
-                <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                  Preview Module
-                </div>
-                <p className="mt-3 text-white/75 leading-relaxed">
-                  Supervised tracking support and controlled overlays—only after validation.
-                </p>
-              </div>
-            </div>
-
-            <div className="vx-card overflow-hidden">
-              <img
-                src="/images/thermal-preview.png"
-                alt="Thermal workflow"
-                className="w-full h-auto"
-              />
-              <div className="p-6">
-                <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                  Thermal Workflow
-                </div>
-                <p className="mt-3 text-white/75 leading-relaxed">
-                  Viewing + recording workflow designed for repeatable demo readiness.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* REQUEST DEMO */}
+        {/* CONTACT CTA */}
         <section className="vx-container pb-24">
           <div className="vx-card p-10 md:p-12 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-black via-black/90 to-black" />
 
             <div className="relative z-10">
               <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-                Request a Demo
+                Have a Problem Worth Building For?
               </h2>
               <p className="mt-3 text-white/75 leading-relaxed max-w-2xl">
-                Schedule a technical discussion and receive the latest capability brief and validation approach.
+                Integration work, a prototype you need stood up, or a question
+                about an order. Start a conversation.
               </p>
 
               <div className="mt-7 flex gap-4 flex-wrap">
                 <Link href="/contact" className="vx-btn vx-btn-primary">
                   Contact
                 </Link>
-                <Link href="/brief" className="vx-btn">
-                  Open Capability Brief
+                <Link href="/shop" className="vx-btn">
+                  Shop EDC
                 </Link>
               </div>
             </div>

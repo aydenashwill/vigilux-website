@@ -81,8 +81,8 @@ export default function Layout({ children }) {
               </div>
 
               <p className="mt-4 vx-muted max-w-xl lg:max-w-2xl [text-wrap:pretty]">
-                Holsters, mounts, and EDC gear, plus rugged ISR &amp; thermal
-                systems. Engineered for clarity when it matters.
+                Technology development and EDC gear, designed, built, and
+                tested in house.
               </p>
             </div>
 

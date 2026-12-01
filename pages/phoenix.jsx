@@ -190,6 +190,47 @@ export default function Phoenix() {
           </div>
         </section>
 
+        {/* AI PREVIEW (moved from the home page) */}
+        <section className="vx-container pb-16 sm:pb-20">
+          <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
+            AI-Enhanced Capabilities
+          </h2>
+          <p className="mt-3 vx-muted max-w-3xl">
+            Optional operator-assisted analytics under development. Release gated by
+            validation and measured performance targets.
+          </p>
+
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="vx-card overflow-hidden">
+              <img src="/images/ai-preview.png" alt="AI preview" className="w-full h-auto" />
+              <div className="p-6">
+                <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                  Preview Module
+                </div>
+                <p className="mt-3 text-white/75 leading-relaxed">
+                  Supervised tracking support and controlled overlays, only after validation.
+                </p>
+              </div>
+            </div>
+
+            <div className="vx-card overflow-hidden">
+              <img
+                src="/images/thermal-preview.png"
+                alt="Thermal workflow"
+                className="w-full h-auto"
+              />
+              <div className="p-6">
+                <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                  Thermal Workflow
+                </div>
+                <p className="mt-3 text-white/75 leading-relaxed">
+                  Viewing + recording workflow designed for repeatable demo readiness.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* SUPPORTING CTA (no buttons, no duplicates) */}
         <section className="vx-container pb-16 sm:pb-20">
           <div className="vx-card p-8 sm:p-12 relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur">
