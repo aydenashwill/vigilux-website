@@ -29,7 +29,7 @@ export const products = [
     price: 3500,
     status: "available",
     category: "Kits",
-    images: ["/images/sidecar/studio.webp", "/images/sidecar/kit-parts.png", "/images/sidecar/overhead.webp"],
+    images: ["/images/sidecar/kit-on-holster.png", "/images/sidecar/kit-parts.png"],
     learnMore: "/sidecar-kit",
     guide: "/docs/sidecar-kit-install-guide.pdf",
     description:
