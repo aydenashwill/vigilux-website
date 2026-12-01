@@ -9,7 +9,7 @@ export function ProductImage({ product, className = "" }) {
       <img
         src={src}
         alt={product.name}
-        className={["w-full h-full object-cover", className].join(" ")}
+        className={["w-full h-full object-contain p-4 bg-white/[0.03]", className].join(" ")}
       />
     );
   }

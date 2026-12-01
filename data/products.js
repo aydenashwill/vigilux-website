@@ -14,12 +14,59 @@ export const SHIPPING = {
 
 export const products = [
   {
-    slug: "chest-mount-qls-compatible",
-    name: "Chest Mount, QLS-Compatible",
-    tagline: "Run the holster you already own on your chest rig.",
+    slug: "sidecar-conversion-kit",
+    name: "Sidecar Conversion Kit",
+    tagline: "Turn the appendix holster you already own into a sidecar rig.",
     price: null,
     status: "coming-soon",
-    category: "Mounts",
+    category: "Kits",
+    images: ["/images/sidecar/studio.webp", "/images/sidecar/overhead.webp"],
+    learnMore: "/sidecar-kit",
+    description:
+      "Bolt a spare-mag carrier and a concealment claw onto the appendix holster you already own. One rig, gun and reload together, without starting over.",
+    bullets: [
+      "Fits most appendix IWB Kydex holsters with a flat flange",
+      "Mag carrier, bridge plate, claw, and #8-32 hardware included",
+      "5.5 mm brad point bit, paint marker, and install card in the box",
+      "Designed and printed in house, finished by hand",
+    ],
+    options: [
+      { name: "Finish", values: ["Stealth Black", "Coyote", "Black Camo", "Woodland"] },
+    ],
+    leadTime: "Made to order. Lead time TBD.",
+    disclaimer:
+      "Drilling may void your holster maker's warranty. Verify fit and retention after install.",
+  },
+  {
+    slug: "iwb-holster",
+    name: "IWB Sidecar Holster",
+    tagline: "The complete rig, built and assembled for your pistol.",
+    price: null,
+    status: "coming-soon",
+    category: "Holsters",
+    images: [],
+    description:
+      "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your exact pistol setup. For anyone who would rather skip the conversion.",
+    bullets: [
+      "Built for your specific pistol, light, and optic",
+      "Mag carrier and concealment claw installed",
+      "Made to order in Mississippi",
+    ],
+    options: [
+      { name: "Pistol", values: ["Contact for fit"] },
+      { name: "Hand", values: ["Right", "Left"] },
+      { name: "Finish", values: ["Stealth Black", "Coyote", "Black Camo", "Woodland"] },
+    ],
+    leadTime: "Made to order. Lead time TBD.",
+    disclaimer: "",
+  },
+  {
+    slug: "qls-compatible-chest-harness",
+    name: "QLS-Compatible Chest Harness",
+    tagline: "Run the holster you already own on your chest.",
+    price: null,
+    status: "coming-soon",
+    category: "Harnesses",
     images: [],
     description:
       "A chest-mounted receiver platform that accepts the Safariland QLS 19 fork. Clip your existing QLS-equipped holster in and go, no new holster required.",
@@ -28,35 +75,10 @@ export const products = [
       "Works with any holster already set up with a QLS fork",
       "Made to order in Mississippi",
     ],
-    options: [
-      { name: "Color", values: ["Black"] },
-    ],
+    options: [{ name: "Color", values: ["Black"] }],
     leadTime: "Made to order. Lead time TBD.",
     disclaimer:
       "Not a Safariland product. Safariland and QLS are trademarks of Safariland, LLC. Vigilux is not affiliated with or endorsed by Safariland.",
-  },
-  {
-    slug: "iwb-holster",
-    name: "IWB Holster",
-    tagline: "Printed to fit your pistol, light, and optic.",
-    price: null,
-    status: "coming-soon",
-    category: "Holsters",
-    images: [],
-    description:
-      "Inside-the-waistband holster built per order for your exact pistol setup.",
-    bullets: [
-      "Built for your specific pistol and light combination",
-      "Optic cut standard",
-      "Made to order in Mississippi",
-    ],
-    options: [
-      { name: "Pistol", values: ["Contact for fit"] },
-      { name: "Hand", values: ["Right", "Left"] },
-      { name: "Color", values: ["Black"] },
-    ],
-    leadTime: "Made to order. Lead time TBD.",
-    disclaimer: "",
   },
 ];
 

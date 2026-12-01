@@ -74,7 +74,7 @@ export default function ProductPage({ product }) {
                   <img
                     src={images[activeImage]}
                     alt={product.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain p-6"
                   />
                 ) : (
                   <ProductImage product={product} />
@@ -92,7 +92,7 @@ export default function ProductPage({ product }) {
                         i === activeImage ? "border-brand" : "border-white/10",
                       ].join(" ")}
                     >
-                      <img src={src} alt="" className="w-full h-full object-cover" />
+                      <img src={src} alt="" className="w-full h-full object-contain p-1" />
                     </button>
                   ))}
                 </div>
@@ -114,6 +114,15 @@ export default function ProductPage({ product }) {
               <p className="mt-6 text-white/80 leading-relaxed">
                 {product.description}
               </p>
+
+              {product.learnMore && (
+                <Link
+                  href={product.learnMore}
+                  className="mt-3 inline-block text-brand hover:underline"
+                >
+                  Full details and install walkthrough &rarr;
+                </Link>
+              )}
 
               <ul className="mt-5 space-y-2 text-white/75">
                 {product.bullets.map((b) => (

@@ -69,6 +69,13 @@ a {
   color: rgba(255, 255, 255, 0.86);
 }
 
+.vx-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #d9dce1 38%, #7c8088 62%, #e6e8eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .vx-hr {
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.10);
