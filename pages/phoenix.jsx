@@ -66,7 +66,7 @@ export default function Phoenix() {
 
             <p className="mt-5 max-w-3xl lg:max-w-4xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
               A rugged, under-slung thermal relay payload engineered for rapid UAS
-              integration, repeatable demos, and operator-controlled workflows — without
+              integration, repeatable demos, and operator-controlled workflows, without
               unnecessary complexity.
             </p>
 
@@ -95,8 +95,8 @@ export default function Phoenix() {
         </section>
 
         {/* OVERVIEW */}
-        <section className="vx-container py-16 sm:py-20">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <section className="vx-container pt-16 sm:pt-20">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             <div className="vx-card p-6">
               <div className="text-sm uppercase tracking-[0.18em] text-white/80">
                 Payload-First Design
@@ -109,21 +109,82 @@ export default function Phoenix() {
 
             <div className="vx-card p-6">
               <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Practical Video Paths
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                CVBS baseline for immediate compatibility, with optional IP workflows
-                where required.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
                 Operator-Controlled
               </div>
               <p className="mt-3 text-white/75 leading-relaxed">
                 No black boxes. Clear controls, repeatable results, and documented
                 performance.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* CAPABILITIES (merged from the former Capabilities page) */}
+        <section id="capabilities" className="vx-container py-16 sm:py-20 scroll-mt-24">
+          <p className="text-sm tracking-[0.2em] uppercase text-white/80">
+            Capabilities
+          </p>
+          <h2 className="mt-4 max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl [text-wrap:balance]">
+            Operator-Controlled Thermal Workflows
+          </h2>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg [text-wrap:pretty]">
+            Built for field usability: rugged viewing and recording, practical video
+            paths, and validation-first integration. Designed to demonstrate
+            measurable performance, not just claim it.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="vx-card p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                Rugged Ground Workflow
+              </div>
+              <p className="mt-3 text-white/75 leading-relaxed">
+                Viewing and recording optimized for repeatable field demos and operator confidence.
+              </p>
+            </div>
+
+            <div className="vx-card p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                Practical Video Paths
+              </div>
+              <p className="mt-3 text-white/75 leading-relaxed">
+                CVBS baseline for broad compatibility, with optional IP workflows where required.
+              </p>
+            </div>
+
+            <div className="vx-card p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                Operator-Assisted Overlays
+              </div>
+              <p className="mt-3 text-white/75 leading-relaxed">
+                Clean UI with REC/LINK/BAT/GPS/MODE plus optional supervised tracking overlays.
+              </p>
+            </div>
+
+            <div className="vx-card p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                Integration-First Design
+              </div>
+              <p className="mt-3 text-white/75 leading-relaxed">
+                Standardized interfaces and a repeatable installation approach for small UAS platforms.
+              </p>
+            </div>
+
+            <div className="vx-card p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                Validation Plan
+              </div>
+              <p className="mt-3 text-white/75 leading-relaxed">
+                Measured targets for dropout rate, reacquisition time, bitrate stability, and usability.
+              </p>
+            </div>
+
+            <div className="vx-card p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                Production Credibility
+              </div>
+              <p className="mt-3 text-white/75 leading-relaxed">
+                Controlled BOM, traveler, per-unit acceptance checklist, and traceability posture.
               </p>
             </div>
           </div>

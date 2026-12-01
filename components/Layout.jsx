@@ -45,7 +45,6 @@ export default function Layout({ children }) {
             <nav className="flex items-center gap-5 md:gap-7 w-full lg:w-auto overflow-x-auto whitespace-nowrap pb-1 lg:pb-0">
               <NavLink href="/sidecar-kit">Sidecar Kit</NavLink>
               <NavLink href="/phoenix">Phoenix</NavLink>
-              <NavLink href="/capabilities">Capabilities</NavLink>
               <NavLink href="/about">About</NavLink>
               <NavLink href="/contact">Contact</NavLink>
 
@@ -100,9 +99,6 @@ export default function Layout({ children }) {
                 </Link>
                 <Link href="/phoenix" className="hover:text-white">
                   Phoenix Overwatch
-                </Link>
-                <Link href="/capabilities" className="hover:text-white">
-                  Capabilities
                 </Link>
                 <Link href="/brief" className="hover:text-white">
                   Capability Brief

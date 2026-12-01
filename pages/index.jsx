@@ -193,7 +193,7 @@ export default function Home() {
               </p>
             </div>
 
-            <Link href="/capabilities" className="vx-btn">
+            <Link href="/phoenix#capabilities" className="vx-btn">
               View Capabilities
             </Link>
           </div>
