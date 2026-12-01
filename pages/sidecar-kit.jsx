@@ -35,18 +35,9 @@ const STEPS = [
 ];
 
 const FINISHES = [
-  ["Stealth black", "Standard", "linear-gradient(135deg,#1a1b1d,#060607)"],
-  ["Coyote", "Painted", "linear-gradient(135deg,#c8a875,#9a7c4f)"],
-  [
-    "Black camo",
-    "Custom",
-    "radial-gradient(ellipse 40% 25% at 30% 35%,#3a3b38 60%,transparent 62%),radial-gradient(ellipse 30% 40% at 72% 62%,#26272a 60%,transparent 62%),radial-gradient(ellipse 25% 18% at 55% 20%,#4a4b47 60%,transparent 62%),#131414",
-  ],
-  [
-    "Woodland",
-    "Custom",
-    "radial-gradient(ellipse 38% 24% at 28% 38%,#5d4c34 60%,transparent 62%),radial-gradient(ellipse 30% 40% at 70% 60%,#2b3420 60%,transparent 62%),radial-gradient(ellipse 22% 16% at 52% 22%,#151510 60%,transparent 62%),#4f5a37",
-  ],
+  ["Black", "linear-gradient(135deg,#1a1b1d,#060607)"],
+  ["Tan", "linear-gradient(135deg,#c8a875,#9a7c4f)"],
+  ["Brown", "linear-gradient(135deg,#6b4a2f,#3f2a1a)"],
 ];
 
 function Eyebrow({ children }) {
@@ -209,24 +200,22 @@ export default function SidecarKit() {
           </ol>
         </section>
 
-        {/* FINISH */}
+        {/* COLORS */}
         <section className="vx-container pt-24 md:pt-28">
-          <Eyebrow>Finish</Eyebrow>
+          <Eyebrow>Colors</Eyebrow>
           <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-6xl">
             Match your gear.
           </h2>
           <p className="mt-5 text-white/65">
-            Every part is designed and printed in house, then finished by hand.
+            Every part is designed and printed in house. Three colors, no
+            upcharge.
           </p>
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {FINISHES.map(([name, tier, bg]) => (
+          <div className="mt-10 grid grid-cols-3 gap-4 max-w-3xl">
+            {FINISHES.map(([name, bg]) => (
               <div key={name} className="vx-card overflow-hidden">
                 <div className="aspect-[3/2]" style={{ background: bg }} />
-                <div className="px-4 py-3 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                <div className="px-4 py-3">
                   <b className="font-heading uppercase tracking-[0.04em]">{name}</b>
-                  <small className="text-[11px] uppercase tracking-[0.12em] text-white/50">
-                    {tier}
-                  </small>
                 </div>
               </div>
             ))}

@@ -29,10 +29,10 @@ export const products = [
       "Fits most appendix IWB Kydex holsters with a flat flange",
       "Mag carrier, bridge plate, claw, and #8-32 hardware included",
       "5.5 mm brad point bit, paint marker, and install card in the box",
-      "Designed and printed in house, finished by hand",
+      "Designed and printed in house",
     ],
     options: [
-      { name: "Finish", values: ["Stealth Black", "Coyote", "Black Camo", "Woodland"] },
+      { name: "Color", values: ["Black", "Tan", "Brown"] },
     ],
     leadTime: "Made to order.",
     disclaimer:
@@ -55,7 +55,7 @@ export const products = [
     ],
     options: [
       { name: "Hand", values: ["Right", "Left"] },
-      { name: "Finish", values: ["Stealth Black", "Coyote", "Black Camo", "Woodland"] },
+      { name: "Color", values: ["Black", "Tan", "Brown"] },
     ],
     // Free-text questions asked on the Stripe checkout page (max 3 per product).
     checkoutFields: [
@@ -80,7 +80,7 @@ export const products = [
       "Works with any holster already set up with a QLS fork",
       "Made to order in Mississippi",
     ],
-    options: [{ name: "Color", values: ["Black"] }],
+    options: [{ name: "Color", values: ["Black", "Tan", "Brown"] }],
     leadTime: "Made to order.",
     disclaimer:
       "Not a Safariland product. Safariland and QLS are trademarks of Safariland, LLC. Vigilux is not affiliated with or endorsed by Safariland.",
