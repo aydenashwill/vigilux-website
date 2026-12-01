@@ -54,7 +54,7 @@ export const products = [
     price: 6000,
     status: "available",
     category: "Holsters",
-    images: ["/images/products/iwb-sidecar-holster.png"],
+    images: ["/images/products/iwb-sidecar-holster-complete.png", "/images/products/iwb-sidecar-holster.png"],
     description:
       "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your pistol. For anyone who would rather skip the conversion. Don't see your setup? Use the Custom build tab.",
     bullets: [

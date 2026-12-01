@@ -52,6 +52,7 @@ export default function SidecarKit() {
   const product = getProduct("sidecar-conversion-kit");
   const buyable = product && isBuyable(product);
   const shopHref = "/shop/sidecar-conversion-kit";
+  const holster = getProduct("iwb-holster");
 
   return (
     <>
@@ -222,7 +223,7 @@ export default function SidecarKit() {
               </li>
             ))}
           </ol>
-          <div className="mt-8 flex items-center gap-5 flex-wrap">
+          <div className="mt-8">
             <a
               href="/docs/sidecar-kit-install-guide.pdf"
               target="_blank"
@@ -231,12 +232,40 @@ export default function SidecarKit() {
             >
               Read the full install guide (PDF)
             </a>
-            <span className="text-white/60">
-              Rather skip the drill?{" "}
-              <Link href="/shop/iwb-holster" className="text-brand hover:underline">
-                Get the complete holster instead.
-              </Link>
-            </span>
+          </div>
+        </section>
+
+        {/* COMPLETE HOLSTER */}
+        <section className="vx-container pt-24 md:pt-28">
+          <div className="vx-card p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div className="relative">
+              <div className="absolute inset-[4%] [background:radial-gradient(closest-side,rgba(210,214,222,0.14),transparent_72%)]" />
+              <img
+                src="/images/products/iwb-sidecar-holster-complete.png"
+                alt="Complete Vigilux IWB sidecar holster with mag carrier and claw installed"
+                width="444"
+                height="394"
+                className="relative w-full max-w-[440px] h-auto mx-auto"
+              />
+            </div>
+            <div>
+              <Eyebrow>Rather skip the drill</Eyebrow>
+              <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-5xl">
+                Buy the complete holster.
+              </h2>
+              <p className="mt-5 text-white/75 leading-relaxed max-w-xl">
+                {holster ? formatPrice(holster.price) + ". " : ""}We build the
+                whole rig for your pistol, with the mag carrier and claw already
+                installed. Fits for the SIG P365 XL, X-Macro, and Fuse, Glock
+                43X, and Glock 19 and 17, with or without a light. Right or
+                left hand.
+              </p>
+              <div className="mt-7 flex gap-4 flex-wrap">
+                <Link href="/shop/iwb-holster" className="vx-btn vx-btn-primary">
+                  Shop the holster
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
