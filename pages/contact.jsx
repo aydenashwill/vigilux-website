@@ -1,16 +1,39 @@
 // pages/contact.jsx
 import Head from "next/head";
+import { useRouter } from "next/router";
 
 const EMAIL_PRESIDENT = "aydenashwill@vigilux.co";
 
+const FIT_CHECK_BODY = [
+  "Holster manufacturer: ",
+  "Holster model: ",
+  "",
+  "(Attach a photo of your holster)",
+].join("\n");
+
+function Bullet({ children }) {
+  return (
+    <li className="flex gap-3">
+      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />
+      <span>{children}</span>
+    </li>
+  );
+}
+
 export default function Contact() {
+  const router = useRouter();
+  // Links from the EDC and shop pages arrive with ?subject=..., so lead with the holster info for them.
+  const subject = typeof router.query.subject === "string" ? router.query.subject : "";
+  const fromEdc = Boolean(subject);
+  const edcSubject = subject ? `Vigilux ${subject}` : "Vigilux Holster Fit Check";
+
   return (
     <>
       <Head>
         <title>Contact | Vigilux</title>
         <meta
           name="description"
-          content="Contact Vigilux for technical evaluation, demo coordination, partnerships, and procurement inquiries."
+          content="Contact Vigilux for holster fit checks, EDC orders, technical evaluation, demo coordination, and procurement inquiries."
         />
       </Head>
 
@@ -43,14 +66,40 @@ export default function Contact() {
             <p className="mt-5 max-w-3xl lg:max-w-4xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
               For engineering and technical evaluation discussions, contact the President directly.
               For demo coordination, partnerships, and procurement-related inquiries, use the
-              general contact route below.
+              general contact route below. For a holster fit check or an EDC order question,
+              use the holster route.
             </p>
           </div>
         </section>
 
         {/* CONTACT ROUTING */}
         <section className="vx-container py-16 sm:py-20">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {/* HOLSTER / EDC */}
+            <article
+              className={[
+                "vx-card p-6",
+                fromEdc ? "order-first border-brand/60" : "order-last",
+              ].join(" ")}
+            >
+              <div className="text-sm uppercase tracking-[0.18em] text-white/70">
+                Holster Fit Check &amp; EDC Orders
+              </div>
+
+              <p className="mt-3 text-white/80 leading-relaxed">
+                Not sure the Sidecar Conversion Kit fits your holster, or have a question about an order? Send a photo.
+              </p>
+
+              <a
+                className="mt-4 inline-block text-lg text-white hover:underline"
+                href={`mailto:${EMAIL_PRESIDENT}?subject=${encodeURIComponent(
+                  edcSubject
+                )}&body=${encodeURIComponent(FIT_CHECK_BODY)}`}
+              >
+                {EMAIL_PRESIDENT}
+              </a>
+            </article>
+
             {/* TECH DISCUSSION */}
             <article className="vx-card p-6">
               <div className="text-sm uppercase tracking-[0.18em] text-white/70">
@@ -92,29 +141,30 @@ export default function Contact() {
             </article>
           </div>
 
-          {/* OPTIONAL: guidance block (no extra CTAs) */}
-          <div className="mt-10 vx-card p-6">
-            <div className="text-sm uppercase tracking-[0.18em] text-white/70">
-              What to include
+          {/* WHAT TO INCLUDE: one block per kind of inquiry */}
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className={["vx-card p-6", fromEdc ? "order-first border-brand/60" : "order-last"].join(" ")}>
+              <div className="text-sm uppercase tracking-[0.18em] text-white/70">
+                What to include: holster fit check
+              </div>
+              <ul className="mt-4 space-y-3 text-white/80">
+                <Bullet>A photo of your current holster</Bullet>
+                <Bullet>Holster manufacturer</Bullet>
+                <Bullet>Holster model</Bullet>
+              </ul>
             </div>
-            <ul className="mt-4 space-y-3 text-white/80">
-              <li className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-white/70" />
-                <span>Your organization and intended use case</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-white/70" />
-                <span>Platform details (UAS type, mounting constraints, power)</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-white/70" />
-                <span>Desired video path (CVBS baseline vs IP)</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-white/70" />
-                <span>Timeline and evaluation goals</span>
-              </li>
-            </ul>
+
+            <div className="vx-card p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/70">
+                What to include: thermal and Phoenix inquiries
+              </div>
+              <ul className="mt-4 space-y-3 text-white/80">
+                <Bullet>Your organization and intended use case</Bullet>
+                <Bullet>Platform details (UAS type, mounting constraints, power)</Bullet>
+                <Bullet>Desired video path (CVBS baseline vs IP)</Bullet>
+                <Bullet>Timeline and evaluation goals</Bullet>
+              </ul>
+            </div>
           </div>
         </section>
       </main>
