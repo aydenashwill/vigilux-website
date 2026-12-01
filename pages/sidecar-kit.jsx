@@ -110,16 +110,13 @@ export default function SidecarKit() {
               </div>
             </div>
 
-            <div className="relative">
-              <div className="absolute inset-[6%] [background:radial-gradient(closest-side,rgba(210,214,222,0.16),transparent_72%)]" />
-              <img
-                src="/images/sidecar/studio.webp"
-                alt="Appendix holster converted into a sidecar rig with a Vigilux mag carrier on the left and a concealment claw on the right"
-                width="1600"
-                height="1452"
-                className="relative w-full h-auto [filter:drop-shadow(0_40px_60px_rgba(0,0,0,0.85))]"
-              />
-            </div>
+            <img
+              src="/images/sidecar/kit-studio-render.webp"
+              alt="Holster fitted with the Vigilux Sidecar Conversion Kit: mag carrier, bridge plate, and claw"
+              width="1275"
+              height="1234"
+              className="w-full h-auto"
+            />
           </div>
 
           {/* BENEFITS */}
@@ -175,8 +172,7 @@ export default function SidecarKit() {
 
         {/* FIT */}
         <section className="vx-container pt-24 md:pt-28">
-          <div className="vx-card p-8 md:p-12 grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-10 items-center">
-            <div>
+          <div className="vx-card p-8 md:p-12">
             <Eyebrow>Will it fit</Eyebrow>
             <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-6xl">
               Made for holsters we didn&apos;t make.
@@ -195,14 +191,6 @@ export default function SidecarKit() {
                 Send a photo and we&apos;ll tell you.
               </Link>
             </p>
-            </div>
-            <img
-              src="/images/sidecar/overhead.webp"
-              alt="Converted rig laid flat showing the bridge plate, mag carrier with Vigilux V clip, and claw"
-              width="1600"
-              height="1553"
-              className="w-full max-w-[300px] h-auto justify-self-center [filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.85))]"
-            />
           </div>
         </section>
 
