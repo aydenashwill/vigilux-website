@@ -43,8 +43,8 @@ export default function Layout({ children }) {
 
             {/* RIGHT: links + CTA */}
             <nav className="flex items-center gap-5 md:gap-7 w-full lg:w-auto overflow-x-auto whitespace-nowrap pb-1 lg:pb-0">
-              <NavLink href="/sidecar-kit">Sidecar Kit</NavLink>
               <NavLink href="/phoenix">Phoenix</NavLink>
+              <NavLink href="/sidecar-kit">EDC</NavLink>
               <NavLink href="/about">About</NavLink>
               <NavLink href="/contact">Contact</NavLink>
 
@@ -91,17 +91,17 @@ export default function Layout({ children }) {
                 Navigation
               </div>
               <div className="mt-4 flex flex-col gap-3 text-white/70">
-                <Link href="/shop" className="hover:text-white">
-                  Shop
-                </Link>
-                <Link href="/sidecar-kit" className="hover:text-white">
-                  Sidecar Conversion Kit
-                </Link>
                 <Link href="/phoenix" className="hover:text-white">
                   Phoenix Overwatch
                 </Link>
                 <Link href="/brief" className="hover:text-white">
                   Capability Brief
+                </Link>
+                <Link href="/sidecar-kit" className="hover:text-white">
+                  EDC
+                </Link>
+                <Link href="/shop" className="hover:text-white">
+                  Shop
                 </Link>
                 <Link href="/contact" className="hover:text-white">
                   Contact
