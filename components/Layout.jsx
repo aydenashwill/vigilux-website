@@ -134,7 +134,12 @@ export default function Layout({ children }) {
           <hr className="vx-hr mt-10 mb-6" />
 
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-white/55">
-            <div>© {new Date().getFullYear()} Vigilux. All rights reserved.</div>
+            <div>
+              © {new Date().getFullYear()} Vigilux. All rights reserved.{" "}
+              <Link href="/privacy" className="underline hover:text-white">
+                Privacy Policy
+              </Link>
+            </div>
             <div>
               Developmental information only. Specifications subject to change.
               Unclassified marketing content.
