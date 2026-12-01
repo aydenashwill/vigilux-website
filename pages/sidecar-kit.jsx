@@ -136,17 +136,18 @@ export default function SidecarKit() {
         <section className="vx-container pt-24 md:pt-28">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <figure className="w-full max-w-[520px] justify-self-center">
-              <div className="bg-white p-4 sm:p-6">
+              <div className="relative">
+                <div className="absolute inset-[4%] [background:radial-gradient(closest-side,rgba(210,214,222,0.14),transparent_72%)]" />
                 <img
                   src="/images/sidecar/kit-parts.png"
-                  alt="Holster drawing with the kit parts shown in black: mag carrier, bridge plate, and claw"
-                  width="583"
-                  height="536"
-                  className="w-full h-auto"
+                  alt="Holster drawing with the kit parts shown in gray: mag carrier, bridge plate, and claw"
+                  width="535"
+                  height="491"
+                  className="relative w-full h-auto"
                 />
               </div>
               <figcaption className="mt-4 text-sm text-white/70 leading-relaxed">
-                <b className="text-white">Everything in black comes in the kit</b>,
+                <b className="text-white">Everything in gray comes in the kit</b>,
                 along with the hardware, drill bit, and paint marker. The blue
                 holster is the one you already own.
               </figcaption>

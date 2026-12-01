@@ -15,10 +15,7 @@ export const SHIPPING = {
 
 // Images that have a white background (drawings and renders). They get a white tile
 // so black parts stay visible on the dark site.
-export const LIGHT_BG_IMAGES = [
-  "/images/sidecar/kit-parts.png",
-  "/images/products/iwb-sidecar-holster.png",
-];
+export const LIGHT_BG_IMAGES = [];
 
 export function isLightImage(src) {
   return LIGHT_BG_IMAGES.includes(src);
