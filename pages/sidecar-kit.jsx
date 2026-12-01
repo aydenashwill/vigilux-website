@@ -135,13 +135,22 @@ export default function SidecarKit() {
         {/* IN THE BOX */}
         <section className="vx-container pt-24 md:pt-28">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <img
-              src="/images/sidecar/overhead.webp"
-              alt="Converted rig laid flat showing the bridge plate, mag carrier with Vigilux V clip, and claw"
-              width="1600"
-              height="1553"
-              className="w-full max-w-[500px] h-auto justify-self-center [filter:drop-shadow(0_40px_60px_rgba(0,0,0,0.85))]"
-            />
+            <figure className="w-full max-w-[520px] justify-self-center">
+              <div className="bg-white p-4 sm:p-6">
+                <img
+                  src="/images/sidecar/kit-parts.png"
+                  alt="Holster drawing with the kit parts shown in black: mag carrier, bridge plate, and claw"
+                  width="583"
+                  height="536"
+                  className="w-full h-auto"
+                />
+              </div>
+              <figcaption className="mt-4 text-sm text-white/70 leading-relaxed">
+                <b className="text-white">Everything in black comes in the kit</b>,
+                along with the hardware, drill bit, and paint marker. The blue
+                holster is the one you already own.
+              </figcaption>
+            </figure>
             <div>
               <Eyebrow>What&apos;s in the box</Eyebrow>
               <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-6xl">
@@ -164,7 +173,8 @@ export default function SidecarKit() {
 
         {/* FIT */}
         <section className="vx-container pt-24 md:pt-28">
-          <div className="vx-card p-8 md:p-12">
+          <div className="vx-card p-8 md:p-12 grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-10 items-center">
+            <div>
             <Eyebrow>Will it fit</Eyebrow>
             <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-6xl">
               Made for holsters we didn&apos;t make.
@@ -183,6 +193,14 @@ export default function SidecarKit() {
                 Send a photo and we&apos;ll tell you.
               </Link>
             </p>
+            </div>
+            <img
+              src="/images/sidecar/overhead.webp"
+              alt="Converted rig laid flat showing the bridge plate, mag carrier with Vigilux V clip, and claw"
+              width="1600"
+              height="1553"
+              className="w-full max-w-[300px] h-auto justify-self-center [filter:drop-shadow(0_30px_40px_rgba(0,0,0,0.85))]"
+            />
           </div>
         </section>
 
