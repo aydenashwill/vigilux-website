@@ -18,7 +18,7 @@ export const products = [
     slug: "sidecar-conversion-kit",
     name: "Sidecar Conversion Kit",
     tagline: "Turn the appendix holster you already own into a sidecar rig.",
-    price: 3900,
+    price: 3500,
     status: "available",
     category: "Kits",
     images: ["/images/sidecar/studio.webp", "/images/sidecar/overhead.webp"],
