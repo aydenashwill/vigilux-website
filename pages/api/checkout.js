@@ -63,6 +63,12 @@ export default async function handler(req, res) {
   );
   form.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "usd");
   form.set("phone_number_collection[enabled]", "true");
+  (product.checkoutFields || []).slice(0, 3).forEach((f, i) => {
+    form.set(`custom_fields[${i}][key]`, f.key);
+    form.set(`custom_fields[${i}][type]`, "text");
+    form.set(`custom_fields[${i}][label][type]`, "custom");
+    form.set(`custom_fields[${i}][label][custom]`, f.label.slice(0, 50));
+  });
   form.set("metadata[slug]", product.slug);
   for (const [k, v] of Object.entries(chosen)) form.set(`metadata[${k}]`, v);
   form.set("success_url", `${origin}/shop/success`);

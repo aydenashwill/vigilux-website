@@ -4,10 +4,11 @@
 // price:    in cents (4500 = $45.00). Leave as null to show "Coming soon" and disable checkout.
 // images:   paths under /public, e.g. "/images/products/chest-mount-1.jpg". Empty = placeholder tile.
 // options:  dropdowns the buyer must pick. Selections are sent to Stripe and show on the order.
+// checkoutFields: free-text questions asked on the Stripe checkout page (max 3), e.g. pistol model.
 // status:   "available" | "coming-soon" | "sold-out"
 
 export const SHIPPING = {
-  flatRateCents: 800, // flat US shipping per order
+  flatRateCents: 600, // flat US shipping per order
   label: "Standard US Shipping",
   countries: ["US"],
 };
@@ -17,8 +18,8 @@ export const products = [
     slug: "sidecar-conversion-kit",
     name: "Sidecar Conversion Kit",
     tagline: "Turn the appendix holster you already own into a sidecar rig.",
-    price: null,
-    status: "coming-soon",
+    price: 3900,
+    status: "available",
     category: "Kits",
     images: ["/images/sidecar/studio.webp", "/images/sidecar/overhead.webp"],
     learnMore: "/sidecar-kit",
@@ -33,7 +34,7 @@ export const products = [
     options: [
       { name: "Finish", values: ["Stealth Black", "Coyote", "Black Camo", "Woodland"] },
     ],
-    leadTime: "Made to order. Lead time TBD.",
+    leadTime: "Made to order.",
     disclaimer:
       "Drilling may void your holster maker's warranty. Verify fit and retention after install.",
   },
@@ -41,8 +42,8 @@ export const products = [
     slug: "iwb-holster",
     name: "IWB Sidecar Holster",
     tagline: "The complete rig, built and assembled for your pistol.",
-    price: null,
-    status: "coming-soon",
+    price: 6000,
+    status: "available",
     category: "Holsters",
     images: [],
     description:
@@ -53,19 +54,23 @@ export const products = [
       "Made to order in Mississippi",
     ],
     options: [
-      { name: "Pistol", values: ["Contact for fit"] },
       { name: "Hand", values: ["Right", "Left"] },
       { name: "Finish", values: ["Stealth Black", "Coyote", "Black Camo", "Woodland"] },
     ],
-    leadTime: "Made to order. Lead time TBD.",
+    // Free-text questions asked on the Stripe checkout page (max 3 per product).
+    checkoutFields: [
+      { key: "pistol", label: "Pistol make and model" },
+      { key: "lightoptic", label: "Weapon light and optic (or none)" },
+    ],
+    leadTime: "Made to order.",
     disclaimer: "",
   },
   {
     slug: "qls-compatible-chest-harness",
     name: "QLS-Compatible Chest Harness",
     tagline: "Run the holster you already own on your chest.",
-    price: null,
-    status: "coming-soon",
+    price: 5000,
+    status: "available",
     category: "Harnesses",
     images: [],
     description:
@@ -76,7 +81,7 @@ export const products = [
       "Made to order in Mississippi",
     ],
     options: [{ name: "Color", values: ["Black"] }],
-    leadTime: "Made to order. Lead time TBD.",
+    leadTime: "Made to order.",
     disclaimer:
       "Not a Safariland product. Safariland and QLS are trademarks of Safariland, LLC. Vigilux is not affiliated with or endorsed by Safariland.",
   },

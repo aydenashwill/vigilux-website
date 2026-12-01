@@ -201,6 +201,13 @@ export default function ProductPage({ product }) {
               </div>
 
               <div className="mt-6 text-sm text-white/60 space-y-1">
+                {product.checkoutFields && product.checkoutFields.length > 0 && (
+                  <p>
+                    You will enter your{" "}
+                    {product.checkoutFields.map((f) => f.label.toLowerCase()).join(" and ")}{" "}
+                    at checkout.
+                  </p>
+                )}
                 <p>{product.leadTime}</p>
                 <p>
                   {SHIPPING.label}: {formatPrice(SHIPPING.flatRateCents)} flat.
