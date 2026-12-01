@@ -1,6 +1,6 @@
 // components/ProductCard.jsx
 import Link from "next/link";
-import { formatPrice } from "../data/products";
+import { formatPrice, isLightImage } from "../data/products";
 
 export function ProductImage({ product, className = "" }) {
   const src = product.images && product.images[0];
@@ -9,7 +9,11 @@ export function ProductImage({ product, className = "" }) {
       <img
         src={src}
         alt={product.name}
-        className={["w-full h-full object-contain p-4 bg-white/[0.03]", className].join(" ")}
+        className={[
+          "w-full h-full object-contain p-4",
+          isLightImage(src) ? "bg-white" : "bg-white/[0.03]",
+          className,
+        ].join(" ")}
       />
     );
   }

@@ -13,6 +13,17 @@ export const SHIPPING = {
   countries: ["US"],
 };
 
+// Images that have a white background (drawings and renders). They get a white tile
+// so black parts stay visible on the dark site.
+export const LIGHT_BG_IMAGES = [
+  "/images/sidecar/kit-parts.png",
+  "/images/products/iwb-sidecar-holster.png",
+];
+
+export function isLightImage(src) {
+  return LIGHT_BG_IMAGES.includes(src);
+}
+
 export const products = [
   {
     slug: "sidecar-conversion-kit",
@@ -46,7 +57,7 @@ export const products = [
     price: 6000,
     status: "available",
     category: "Holsters",
-    images: [],
+    images: ["/images/products/iwb-sidecar-holster.png"],
     description:
       "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your exact pistol setup. For anyone who would rather skip the conversion.",
     bullets: [

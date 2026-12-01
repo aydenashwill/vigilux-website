@@ -8,6 +8,7 @@ import {
   getProduct,
   formatPrice,
   isBuyable,
+  isLightImage,
   SHIPPING,
 } from "../../data/products";
 
@@ -74,7 +75,10 @@ export default function ProductPage({ product }) {
                   <img
                     src={images[activeImage]}
                     alt={product.name}
-                    className="w-full h-full object-contain p-6"
+                    className={[
+                      "w-full h-full object-contain p-6",
+                      isLightImage(images[activeImage]) ? "bg-white" : "",
+                    ].join(" ")}
                   />
                 ) : (
                   <ProductImage product={product} />
@@ -92,7 +96,14 @@ export default function ProductPage({ product }) {
                         i === activeImage ? "border-brand" : "border-white/10",
                       ].join(" ")}
                     >
-                      <img src={src} alt="" className="w-full h-full object-contain p-1" />
+                      <img
+                        src={src}
+                        alt=""
+                        className={[
+                          "w-full h-full object-contain p-1",
+                          isLightImage(src) ? "bg-white" : "",
+                        ].join(" ")}
+                      />
                     </button>
                   ))}
                 </div>
