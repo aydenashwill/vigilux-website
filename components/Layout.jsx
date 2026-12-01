@@ -55,10 +55,10 @@ export default function Layout({ children }) {
               <NavLink href="/contact">Contact</NavLink>
 
               <Link
-                href="/brief"
+                href="/shop"
                 className="vx-btn vx-btn-primary text-sm md:text-base px-4 md:px-5 py-2.5 md:py-3 whitespace-nowrap"
               >
-                Capability Brief
+                Shop
               </Link>
             </nav>
           </div>
@@ -80,8 +80,8 @@ export default function Layout({ children }) {
               />
 
               <p className="mt-4 vx-muted max-w-xl lg:max-w-2xl [text-wrap:pretty]">
-                Rugged ISR &amp; thermal relay systems engineered for clarity
-                when it matters.
+                Holsters, mounts, and EDC gear, plus rugged ISR &amp; thermal
+                systems. Engineered for clarity when it matters.
               </p>
             </div>
 
@@ -90,6 +90,9 @@ export default function Layout({ children }) {
                 Navigation
               </div>
               <div className="mt-4 flex flex-col gap-3 text-white/70">
+                <Link href="/shop" className="hover:text-white">
+                  Shop
+                </Link>
                 <Link href="/phoenix" className="hover:text-white">
                   Phoenix Overwatch
                 </Link>
@@ -119,9 +122,9 @@ export default function Layout({ children }) {
                 </a>
               </p>
               <p className="mt-2 text-white/70">
-                Demo Requests:{" "}
+                Orders &amp; Demos:{" "}
                 <Link className="text-brand hover:underline" href="/contact">
-                  Request Access
+                  Get in touch
                 </Link>
               </p>
             </div>

@@ -2,6 +2,8 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import ProductCard from "../components/ProductCard";
+import { products } from "../data/products";
 
 export default function Home() {
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -21,7 +23,7 @@ export default function Home() {
         <title>Vigilux</title>
         <meta
           name="description"
-          content="Vigilux builds rugged ISR and thermal relay systems designed for rapid integration, reliable video paths, and operator-controlled workflows."
+          content="Vigilux builds holsters, mounts, and EDC gear in house, alongside rugged ISR and thermal systems."
         />
       </Head>
 
@@ -72,19 +74,19 @@ export default function Home() {
             </h1>
 
             <p className="mt-5 max-w-3xl lg:max-w-4xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
-              Rugged ISR & thermal relay systems designed for rapid integration, reliable video
-              paths, and operator-controlled workflows.
+              Holsters, mounts, and EDC gear built in house, alongside rugged ISR & thermal
+              systems engineered for operators.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
+              <Link href="/shop" className="vx-btn vx-btn-primary">
+                Shop Gear
+              </Link>
               <Link href="/phoenix" className="vx-btn">
                 Phoenix Overwatch
               </Link>
-              <Link href="/contact" className="vx-btn vx-btn-primary">
-                Request a Demo
-              </Link>
-              <Link href="/brief" className="vx-btn">
-                Capability Brief
+              <Link href="/contact" className="vx-btn">
+                Contact
               </Link>
             </div>
 
@@ -100,6 +102,41 @@ export default function Home() {
               </span>
             </div>
           </div>
+        </section>
+
+        {/* GEAR */}
+        <section className="vx-container pt-20 pb-20">
+          <div className="flex items-end justify-between gap-6 flex-wrap">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
+                Gear
+              </h2>
+              <p className="mt-3 vx-muted max-w-3xl">
+                Holsters, mounts, and EDC gear. Designed, printed, and tested
+                in house. Small batches, made to order.
+              </p>
+            </div>
+
+            <Link href="/shop" className="vx-btn">
+              View All
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.slice(0, 3).map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </section>
+
+        {/* SYSTEMS */}
+        <section className="vx-container pb-8">
+          <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
+            Systems
+          </h2>
+          <p className="mt-3 vx-muted max-w-3xl">
+            ISR and thermal relay development work, including Phoenix Overwatch.
+          </p>
         </section>
 
         {/* WHY VIGILUX */}
