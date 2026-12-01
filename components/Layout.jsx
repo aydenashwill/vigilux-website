@@ -28,12 +28,17 @@ export default function Layout({ children }) {
         <div className="vx-container">
           <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-6 gap-y-2 py-3 lg:py-0 lg:h-20">
             {/* LEFT: logo + tagline */}
-            <Link href="/" className="flex items-center gap-5 shrink-0">
+            <Link href="/" className="flex items-center gap-3 shrink-0">
               <img
-                src="/images/vigilux-logo-eye.png"
-                alt="Vigilux"
-                className="h-9 md:h-12 w-auto"
+                src="/images/vigilux-shield.png"
+                alt=""
+                width="740"
+                height="635"
+                className="h-10 md:h-12 w-auto"
               />
+              <span className="vx-chrome font-heading font-extrabold text-xl md:text-2xl tracking-[0.28em]">
+                VIGILUX
+              </span>
             </Link>
 
             {/* RIGHT: links + CTA */}
@@ -63,11 +68,18 @@ export default function Layout({ children }) {
         <div className="vx-container py-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div>
-              <img
-                src="/images/vigilux-logo-eye.png"
-                alt="Vigilux"
-                className="h-10 md:h-12 w-auto"
-              />
+              <div className="flex items-center gap-3">
+                <img
+                  src="/images/vigilux-shield.png"
+                  alt=""
+                  width="740"
+                  height="635"
+                  className="h-12 w-auto"
+                />
+                <span className="vx-chrome font-heading font-extrabold text-xl tracking-[0.28em]">
+                  VIGILUX
+                </span>
+              </div>
 
               <p className="mt-4 vx-muted max-w-xl lg:max-w-2xl [text-wrap:pretty]">
                 Holsters, mounts, and EDC gear, plus rugged ISR &amp; thermal
