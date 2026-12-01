@@ -18,7 +18,10 @@ export const SHIPPING = {
 export const LIGHT_BG_IMAGES = [];
 
 // Finished studio renders with their own background. They fill the whole tile.
-export const COVER_IMAGES = ["/images/sidecar/kit-studio-render.webp"];
+export const COVER_IMAGES = [
+  "/images/sidecar/kit-studio-render.webp",
+  "/images/products/iwb-holster-studio.webp",
+];
 
 export function isCoverImage(src) {
   return COVER_IMAGES.includes(src);
@@ -61,7 +64,7 @@ export const products = [
     price: 6000,
     status: "available",
     category: "Holsters",
-    images: ["/images/products/iwb-sidecar-holster-complete.png", "/images/products/iwb-sidecar-holster.png"],
+    images: ["/images/products/iwb-holster-studio.webp", "/images/products/iwb-sidecar-holster.png"],
     description:
       "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your pistol. For anyone who would rather skip the conversion. Don't see your setup? Use the Custom build tab.",
     bullets: [
