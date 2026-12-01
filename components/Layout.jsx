@@ -28,17 +28,11 @@ export default function Layout({ children }) {
         <div className="vx-container">
           <div className="flex h-16 md:h-20 items-center justify-between gap-6">
             {/* LEFT: logo + tagline */}
-            <Link href="/" className="flex items-center gap-8 shrink-0">
-              {/* LOGO ONLY: scaled + nudged left */}
+            <Link href="/" className="flex items-center gap-5 shrink-0">
               <img
-                src="/images/vigilux-logo-gray.png"
+                src="/images/vigilux-logo-eye.png"
                 alt="Vigilux"
-                className={[
-                  "h-9 md:h-11 w-auto",
-                  "origin-left",
-                  "scale-[1.75] md:scale-[2.05]",
-                  "transform -translate-x-4",
-                ].join(" ")}
+                className="h-9 md:h-12 w-auto"
               />
 
               {/* Tagline unchanged */}
@@ -74,9 +68,9 @@ export default function Layout({ children }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             <div>
               <img
-                src="/images/vigilux-logo-gray.png"
+                src="/images/vigilux-logo-eye.png"
                 alt="Vigilux"
-                className="h-10 md:h-12 w-auto opacity-90"
+                className="h-10 md:h-12 w-auto"
               />
 
               <p className="mt-4 vx-muted max-w-xl lg:max-w-2xl [text-wrap:pretty]">
