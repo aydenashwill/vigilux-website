@@ -28,10 +28,10 @@ const PARTS = [
 ];
 
 const STEPS = [
-  ["Mark one hole", "Set the bridge plate on your holster's flange and dot one end hole with the marker."],
-  ["Drill and bolt it", "Back the Kydex with scrap wood, drill slow with the brad point, bolt that hole on."],
-  ["Mark the rest", "With the plate locked in place, dot the remaining holes so every hole lines up."],
-  ["Finish and set", "Drill, bolt, blue Loctite on the threads, then set the mag height you like."],
+  ["Place the guide", "Lay the bridge plate over your holster's flat flange. It doubles as your hole guide."],
+  ["Mark five holes", "Dot each of the five holes over the flange with the paint marker."],
+  ["Drill", "Back the Kydex with scrap wood and drill each mark slowly with the brad point bit."],
+  ["Bolt and set", "Bolt the plate on with blue threadlocker, fit the carrier and claw, then set the mag height you like."],
 ];
 
 const FINISHES = [
