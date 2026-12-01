@@ -98,8 +98,13 @@ export default function SidecarKit() {
                 <Link href={shopHref} className="vx-btn vx-btn-primary">
                   {buyable ? "Buy the kit" : "View in shop"}
                 </Link>
-                <a href="#install" className="vx-btn">
-                  See the install
+                <a
+                  href="/docs/sidecar-kit-install-guide.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  className="vx-btn"
+                >
+                  Install guide (PDF)
                 </a>
               </div>
             </div>
@@ -198,6 +203,22 @@ export default function SidecarKit() {
               </li>
             ))}
           </ol>
+          <div className="mt-8 flex items-center gap-5 flex-wrap">
+            <a
+              href="/docs/sidecar-kit-install-guide.pdf"
+              target="_blank"
+              rel="noopener"
+              className="vx-btn"
+            >
+              Read the full install guide (PDF)
+            </a>
+            <span className="text-white/60">
+              Rather skip the drill?{" "}
+              <Link href="/shop/iwb-holster" className="text-brand hover:underline">
+                Get the complete holster instead.
+              </Link>
+            </span>
+          </div>
         </section>
 
         {/* COLORS */}

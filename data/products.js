@@ -23,6 +23,7 @@ export const products = [
     category: "Kits",
     images: ["/images/sidecar/studio.webp", "/images/sidecar/overhead.webp"],
     learnMore: "/sidecar-kit",
+    guide: "/docs/sidecar-kit-install-guide.pdf",
     description:
       "Bolt a spare-mag carrier and a concealment claw onto the appendix holster you already own. One rig, gun and reload together, without starting over.",
     bullets: [

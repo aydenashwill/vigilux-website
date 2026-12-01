@@ -124,6 +124,17 @@ export default function ProductPage({ product }) {
                 </Link>
               )}
 
+              {product.guide && (
+                <a
+                  href={product.guide}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-2 block text-brand hover:underline"
+                >
+                  Read the install guide before you buy (PDF) &rarr;
+                </a>
+              )}
+
               <ul className="mt-5 space-y-2 text-white/75">
                 {product.bullets.map((b) => (
                   <li key={b} className="flex gap-3">
