@@ -107,6 +107,28 @@ export default function About() {
           </div>
         </section>
 
+        {/* WORKSHOP */}
+        <section className="mx-auto max-w-6xl px-6 pb-14 sm:pb-18">
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+            <img
+              src="/images/about/workshop-bench.jpg"
+              alt="The Vigilux workbench, with printed parts bins on the wall and a prototype in the foreground"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <div className="p-6">
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                Where it gets built.
+              </h2>
+              <p className="mt-4 max-w-3xl text-white/80 leading-relaxed">
+                Every Vigilux product is designed, printed, and assembled in-house,
+                on this bench. Prototypes get built, tested, and rebuilt here before
+                anything ships.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* LEADERSHIP */}
         <section className="mx-auto max-w-6xl px-6 pb-16 sm:pb-20">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

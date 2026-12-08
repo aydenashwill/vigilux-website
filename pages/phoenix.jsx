@@ -119,6 +119,27 @@ export default function Phoenix() {
           </div>
         </section>
 
+        {/* PROTOTYPE HARDWARE */}
+        <section className="vx-container pt-16 sm:pt-20">
+          <div className="vx-card overflow-hidden">
+            <img
+              src="/images/phoenix/prototype-bench.jpg"
+              alt="Phoenix prototype thermal camera pod beside the handheld ground station on the workbench"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <div className="p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                Prototype Hardware
+              </div>
+              <p className="mt-3 text-white/75 leading-relaxed">
+                The thermal camera pod and handheld ground station on the bench.
+                Housings are designed and 3D printed in-house.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* CAPABILITIES (merged from the former Capabilities page) */}
         <section id="capabilities" className="vx-container py-16 sm:py-20 scroll-mt-24">
           <p className="text-sm tracking-[0.2em] uppercase text-white/80">
