@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 
-function NavLink({ href, children }) {
+function NavLink({ href, children, match = [] }) {
   const router = useRouter();
-  const active = router.pathname === href;
+  const active =
+    router.pathname === href || match.some((m) => router.pathname.startsWith(m));
 
   return (
     <Link
@@ -44,7 +45,7 @@ export default function Layout({ children }) {
             {/* RIGHT: links + CTA */}
             <nav className="flex items-center gap-5 md:gap-7 w-full lg:w-auto overflow-x-auto whitespace-nowrap pb-1 lg:pb-0">
               <NavLink href="/phoenix">Phoenix</NavLink>
-              <NavLink href="/sidecar-kit">EDC</NavLink>
+              <NavLink href="/shop" match={["/shop", "/sidecar-kit"]}>EDC</NavLink>
               <NavLink href="/about">About</NavLink>
               <NavLink href="/contact">Contact</NavLink>
 
@@ -98,7 +99,7 @@ export default function Layout({ children }) {
                   Capability Brief
                 </Link>
                 <Link href="/sidecar-kit" className="hover:text-white">
-                  EDC
+                  Sidecar Kit
                 </Link>
                 <Link href="/shop" className="hover:text-white">
                   Shop
