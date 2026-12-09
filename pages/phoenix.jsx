@@ -211,41 +211,49 @@ export default function Phoenix() {
           </div>
         </section>
 
-        {/* AI PREVIEW (moved from the home page) */}
+        {/* GROUND STATION SOFTWARE (real captures, replaces the AI concept images) */}
         <section className="vx-container pb-16 sm:pb-20">
           <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-            AI-Enhanced Capabilities
+            Ground Station Software
           </h2>
           <p className="mt-3 vx-muted max-w-3xl">
-            Optional operator-assisted analytics under development. Release gated by
-            validation and measured performance targets.
+            The operator display that runs on the handheld ground station. These are
+            real captures from the software, showing footage from our own thermal camera.
           </p>
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="vx-card overflow-hidden">
-              <img src="/images/ai-preview.png" alt="AI preview" className="w-full h-auto" />
+              <img
+                src="/images/phoenix/ground-ironbow.png"
+                alt="Phoenix ground station display showing a live thermal picture in the Ironbow palette with touch buttons"
+                className="w-full h-auto"
+                loading="lazy"
+              />
               <div className="p-6">
                 <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                  Preview Module
+                  Live Thermal Display
                 </div>
                 <p className="mt-3 text-white/75 leading-relaxed">
-                  Supervised tracking support and controlled overlays, only after validation.
+                  Six color palettes, 1x to 4x digital zoom, and detail enhancement that
+                  cleans up and sharpens the upscaled picture. Every control is one tap.
                 </p>
               </div>
             </div>
 
             <div className="vx-card overflow-hidden">
               <img
-                src="/images/thermal-preview.png"
-                alt="Thermal workflow"
+                src="/images/phoenix/ground-white-hot.png"
+                alt="Phoenix ground station display in the White Hot palette with the hot spot reticle and link status"
                 className="w-full h-auto"
+                loading="lazy"
               />
               <div className="p-6">
                 <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                  Thermal Workflow
+                  Hot Spot Tracking and Capture
                 </div>
                 <p className="mt-3 text-white/75 leading-relaxed">
-                  Viewing + recording workflow designed for repeatable demo readiness.
+                  A reticle follows the hottest point in view. Link status and frame rate
+                  stay on screen, and photos and video record straight to the ground station.
                 </p>
               </div>
             </div>
