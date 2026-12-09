@@ -41,14 +41,13 @@ export default function Contact() {
         {/* HERO (match About system) */}
         <section className="relative isolate overflow-hidden">
           <div className="absolute inset-0 -z-10">
-            {/* Optional hero image. If you add /public/images/contact-hero.png, it will display. */}
+            {/* Hero image. Already dark, so the overlays are light: just enough to keep the text readable. */}
             <div
               className="h-full w-full bg-cover bg-center"
-              style={{ backgroundImage: "url('/images/contact-hero.png')" }}
+              style={{ backgroundImage: "url('/images/contact-hero.jpg')" }}
             />
-            {/* If the image doesn't exist, the background will just be blank; the overlays still look clean. */}
-            <div className="absolute inset-0 bg-black/60" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/70" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
 
             {/* Fallback gradient base (keeps it looking good even without an image) */}
             <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-black/90 to-black" />
