@@ -211,25 +211,24 @@ export default function Phoenix() {
           </div>
         </section>
 
-        {/* GROUND STATION SOFTWARE (real captures, replaces the AI concept images) */}
+        {/* GROUND STATION SOFTWARE */}
         <section className="vx-container pb-16 sm:pb-20">
           <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
             Ground Station Software
           </h2>
           <p className="mt-3 vx-muted max-w-3xl">
-            The operator display that runs on the handheld ground station. These are
-            real captures from the software, showing footage from our own thermal camera.
+            The operator display that runs on the handheld ground station.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="vx-card overflow-hidden">
-              <img
-                src="/images/phoenix/ground-ironbow.png"
-                alt="Phoenix ground station display showing a live thermal picture in the Ironbow palette with touch buttons"
-                className="w-full h-auto"
-                loading="lazy"
-              />
-              <div className="p-6">
+          <div className="mt-8 vx-card overflow-hidden">
+            <img
+              src="/images/phoenix/ground-ui.png"
+              alt="Phoenix ground station display showing a thermal view with link status, palette scale, and touch buttons for palette, zoom, detail, track, snap, and record"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
                 <div className="text-sm uppercase tracking-[0.18em] text-white/80">
                   Live Thermal Display
                 </div>
@@ -238,16 +237,7 @@ export default function Phoenix() {
                   cleans up and sharpens the upscaled picture. Every control is one tap.
                 </p>
               </div>
-            </div>
-
-            <div className="vx-card overflow-hidden">
-              <img
-                src="/images/phoenix/ground-white-hot.png"
-                alt="Phoenix ground station display in the White Hot palette with the hot spot reticle and link status"
-                className="w-full h-auto"
-                loading="lazy"
-              />
-              <div className="p-6">
+              <div>
                 <div className="text-sm uppercase tracking-[0.18em] text-white/80">
                   Hot Spot Tracking and Capture
                 </div>
@@ -257,6 +247,7 @@ export default function Phoenix() {
                 </p>
               </div>
             </div>
+            <p className="px-6 pb-5 text-xs text-white/50">Screen image simulated.</p>
           </div>
         </section>
 
