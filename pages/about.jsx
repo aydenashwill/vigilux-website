@@ -13,28 +13,22 @@ export default function About() {
       </Head>
 
       <main className="bg-black text-white">
-        {/* HERO (match Contact page hero) */}
-        <section className="relative isolate overflow-hidden">
-          <div className="absolute inset-0 -z-10">
-            <div
-              className="h-full w-full bg-cover bg-center"
-              style={{ backgroundImage: "url('/images/contact-hero.png')" }}
-            />
-            <div className="absolute inset-0 bg-black/60" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/70" />
+        {/* HERO: brand banner (logo and tagline are part of the image) */}
+        <section className="relative overflow-hidden border-b border-white/10">
+          <img
+            src="/images/about/hero-banner.jpg"
+            alt="Vigilux Systems. The Light That Never Sleeps. Thermal camera pod, handheld ground station, drone, holster, and mag carrier at dusk."
+            className="block w-full h-[240px] sm:h-auto object-cover object-center"
+          />
+        </section>
 
-            {/* Fallback gradient base */}
-            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black via-black/90 to-black" />
-          </div>
+        <section>
+          <div className="mx-auto max-w-6xl px-6 py-12 sm:py-16">
+            <h1 className="sr-only">The Light That Never Sleeps</h1>
 
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28 min-h-[520px] md:min-h-[600px]">
             <p className="text-sm tracking-[0.2em] uppercase text-white/80">
               About Vigilux
             </p>
-
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-              The Light That Never Sleeps
-            </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
               Vigilux builds mission-ready sensing systems engineered for
