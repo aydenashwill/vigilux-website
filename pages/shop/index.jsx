@@ -31,7 +31,7 @@ export default function Shop() {
         <section className="vx-container pb-10">
           <div className="vx-card overflow-hidden grid grid-cols-1 md:grid-cols-2">
             <img
-              src="/images/sidecar/kit-studio-render.webp"
+              src="/images/sidecar/photos/kit-01-parts.jpg"
               alt="Vigilux Sidecar Conversion Kit"
               className="w-full h-full object-cover"
             />

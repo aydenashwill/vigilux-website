@@ -19,7 +19,6 @@ export const LIGHT_BG_IMAGES = [];
 
 // Finished studio renders with their own background. They fill the whole tile.
 export const COVER_IMAGES = [
-  "/images/sidecar/kit-studio-render.webp",
   "/images/products/iwb-holster-studio.webp",
 ];
 
@@ -45,12 +44,10 @@ export const products = [
     status: "available",
     category: "Kits",
     images: [
-      "/images/sidecar/kit-studio-render.webp",
+      "/images/sidecar/photos/kit-01-parts.jpg",
       "/images/sidecar/photos/kit-03-installed.jpg",
       "/images/sidecar/photos/kit-04-angle.jpg",
       "/images/sidecar/photos/kit-02-assembled.jpg",
-      "/images/sidecar/photos/kit-01-parts.jpg",
-      "/images/sidecar/kit-parts.png",
     ],
     learnMore: "/sidecar-kit",
     guide: "/docs/sidecar-kit-install-guide.pdf",

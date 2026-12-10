@@ -111,10 +111,10 @@ export default function SidecarKit() {
             </div>
 
             <img
-              src="/images/sidecar/kit-studio-render.webp"
+              src="/images/sidecar/photos/kit-03-installed.jpg"
               alt="Holster fitted with the Vigilux Sidecar Conversion Kit: mag carrier, bridge plate, and claw"
-              width="1275"
-              height="1234"
+              width="1600"
+              height="1066"
               className="w-full h-auto"
             />
           </div>
