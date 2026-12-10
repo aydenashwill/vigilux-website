@@ -23,6 +23,11 @@ export const COVER_IMAGES = [
   "/images/products/iwb-holster-studio.webp",
 ];
 
+// Real product photos (3:2, dark backdrop). Shown whole on the product page, cropped to fill in tiles.
+export function isPhotoImage(src) {
+  return /\/(holster|photos|chest-harness)\/[^/]+\.jpg$/.test(src);
+}
+
 export function isCoverImage(src) {
   return COVER_IMAGES.includes(src);
 }
@@ -39,7 +44,14 @@ export const products = [
     price: 3500,
     status: "available",
     category: "Kits",
-    images: ["/images/sidecar/kit-studio-render.webp", "/images/sidecar/kit-parts.png"],
+    images: [
+      "/images/sidecar/kit-studio-render.webp",
+      "/images/sidecar/photos/kit-03-installed.jpg",
+      "/images/sidecar/photos/kit-04-angle.jpg",
+      "/images/sidecar/photos/kit-02-assembled.jpg",
+      "/images/sidecar/photos/kit-01-parts.jpg",
+      "/images/sidecar/kit-parts.png",
+    ],
     learnMore: "/sidecar-kit",
     guide: "/docs/sidecar-kit-install-guide.pdf",
     description:
@@ -64,7 +76,15 @@ export const products = [
     price: 6000,
     status: "available",
     category: "Holsters",
-    images: ["/images/products/iwb-holster-studio.webp", "/images/products/iwb-sidecar-holster.png"],
+    images: [
+      "/images/products/iwb-holster-studio.webp",
+      "/images/products/holster/holster-01-front.jpg",
+      "/images/products/holster/holster-03-angle.jpg",
+      "/images/products/holster/holster-02-front-low.jpg",
+      "/images/products/holster/holster-04-flat.jpg",
+      "/images/products/holster/holster-05-back.jpg",
+      "/images/products/iwb-sidecar-holster.png",
+    ],
     description:
       "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your pistol. For anyone who would rather skip the conversion. Don't see your setup? Use the Custom build tab.",
     bullets: [
@@ -106,7 +126,13 @@ export const products = [
     price: 5000,
     status: "available",
     category: "Harnesses",
-    images: [],
+    images: [
+      "/images/products/chest-harness/chest-harness-04-strap.jpg",
+      "/images/products/chest-harness/chest-harness-03-holster-on.jpg",
+      "/images/products/chest-harness/chest-harness-01-mount-side.jpg",
+      "/images/products/chest-harness/chest-harness-02-holster-off.jpg",
+      "/images/products/chest-harness/chest-harness-05-logo.jpg",
+    ],
     description:
       "A chest-mounted receiver platform that accepts the Safariland QLS 19 fork. Clip your existing QLS-equipped holster in and go, no new holster required.",
     bullets: [

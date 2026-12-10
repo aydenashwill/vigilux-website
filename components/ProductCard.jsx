@@ -1,6 +1,6 @@
 // components/ProductCard.jsx
 import Link from "next/link";
-import { formatPrice, isLightImage, isCoverImage } from "../data/products";
+import { formatPrice, isLightImage, isCoverImage, isPhotoImage } from "../data/products";
 
 export function ProductImage({ product, className = "" }) {
   const src = product.images && product.images[0];
@@ -11,7 +11,7 @@ export function ProductImage({ product, className = "" }) {
         alt={product.name}
         className={[
           "w-full h-full",
-          isCoverImage(src) ? "object-cover" : "object-contain p-4",
+          isCoverImage(src) || isPhotoImage(src) ? "object-cover" : "object-contain p-4",
           isLightImage(src) ? "bg-white" : "bg-white/[0.03]",
           className,
         ].join(" ")}

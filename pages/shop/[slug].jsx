@@ -10,6 +10,7 @@ import {
   isBuyable,
   isLightImage,
   isCoverImage,
+  isPhotoImage,
   SHIPPING,
 } from "../../data/products";
 
@@ -100,7 +101,11 @@ export default function ProductPage({ product }) {
                     alt={product.name}
                     className={[
                       "w-full h-full",
-                      isCoverImage(images[activeImage]) ? "object-cover" : "object-contain p-6",
+                      isCoverImage(images[activeImage])
+                        ? "object-cover"
+                        : isPhotoImage(images[activeImage])
+                        ? "object-contain bg-[#0b0b0b]"
+                        : "object-contain p-6",
                       isLightImage(images[activeImage]) ? "bg-white" : "",
                     ].join(" ")}
                   />
@@ -125,7 +130,7 @@ export default function ProductPage({ product }) {
                         alt=""
                         className={[
                           "w-full h-full",
-                          isCoverImage(src) ? "object-cover" : "object-contain p-1",
+                          isCoverImage(src) || isPhotoImage(src) ? "object-cover" : "object-contain p-1",
                           isLightImage(src) ? "bg-white" : "",
                         ].join(" ")}
                       />
