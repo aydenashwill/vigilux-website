@@ -227,10 +227,10 @@ export default function SidecarKit() {
         <section className="vx-container pt-24 md:pt-28">
           <div className="vx-card p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <img
-              src="/images/products/iwb-holster-studio-wide.webp"
+              src="/images/products/holster/holster-01-front.jpg"
               alt="Complete Vigilux IWB sidecar holster with mag carrier and claw installed"
-              width="1341"
-              height="1173"
+              width="1600"
+              height="1066"
               className="w-full h-auto"
             />
             <div>

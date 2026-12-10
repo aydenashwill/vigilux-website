@@ -19,7 +19,6 @@ export const LIGHT_BG_IMAGES = [];
 
 // Finished studio renders with their own background. They fill the whole tile.
 export const COVER_IMAGES = [
-  "/images/products/iwb-holster-studio.webp",
 ];
 
 // Real product photos (3:2, dark backdrop). Shown whole on the product page, cropped to fill in tiles.
@@ -74,13 +73,11 @@ export const products = [
     status: "available",
     category: "Holsters",
     images: [
-      "/images/products/iwb-holster-studio.webp",
       "/images/products/holster/holster-01-front.jpg",
       "/images/products/holster/holster-03-angle.jpg",
       "/images/products/holster/holster-02-front-low.jpg",
       "/images/products/holster/holster-04-flat.jpg",
       "/images/products/holster/holster-05-back.jpg",
-      "/images/products/iwb-sidecar-holster.png",
     ],
     description:
       "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your pistol. For anyone who would rather skip the conversion. Don't see your setup? Use the Custom build tab.",
