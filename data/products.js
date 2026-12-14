@@ -82,8 +82,8 @@ export const products = [
     description:
       "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your pistol. For anyone who would rather skip the conversion. Don't see your setup? Use the Custom build tab.",
     bullets: [
-      "Built for SIG P365 XL, X-Macro, and Fuse, Glock 43X, and Glock 19 and 17",
-      "Light-bearing fits for the TLR-7, TLR-1, and SureFire X300",
+      "Built for SIG P365 XL, X-Macro, and Fuse, Glock 43X, Glock 19 and 17, and Springfield Echelon 4.0FC",
+      "Light-bearing fits for the TLR-7, TLR-7 HL-X, TLR-1, and SureFire X300",
       "Right or left hand",
       "Mag carrier and concealment claw installed",
       "Made to order in Mississippi",
@@ -103,6 +103,7 @@ export const products = [
           "Glock 17 + TLR-1",
           "Glock 19 + SureFire X300",
           "Glock 17 + SureFire X300",
+          "Springfield Echelon 4.0FC + TLR-7 HL-X",
         ],
       },
       { name: "Hand", values: ["Right", "Left"] },
