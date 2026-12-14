@@ -16,7 +16,7 @@ const SECTIONS = [
   {
     title: "2. Who can buy",
     body: [
-      "You must be at least 18 years old and legally allowed to own and carry the firearm you intend to use with our products.",
+      "You must be at least 21 years old and legally allowed to own and carry the firearm you intend to use with our products. By ordering, you confirm that you are.",
       "You are responsible for knowing and following every federal, state, and local law that applies to owning, carrying, and transporting a firearm where you live and travel.",
     ],
   },
@@ -91,7 +91,13 @@ const SECTIONS = [
     ],
   },
   {
-    title: "12. Governing law",
+    title: "12. Resolving problems",
+    body: [
+      "If you have any problem with an order or a product, contact us first at aydenashwill@vigilux.co and give us 30 days to make it right before taking any other action. Most issues are solved with a repair or a replacement.",
+    ],
+  },
+  {
+    title: "13. Governing law",
     body: [
       "These terms are governed by the laws of the State of Mississippi. Any dispute will be brought in the state or federal courts located in Mississippi.",
       "If any part of these terms is found unenforceable, the rest stays in effect.",
