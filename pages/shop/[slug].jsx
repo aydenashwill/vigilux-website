@@ -13,6 +13,7 @@ import {
   isPhotoImage,
   SHIPPING,
 } from "../../data/products";
+import { TERMS_PATH } from "../../data/terms";
 
 const CONTACT_EMAIL = "aydenashwill@vigilux.co";
 const fieldClass =
@@ -36,6 +37,7 @@ export default function ProductPage({ product }) {
   const [quantity, setQuantity] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [agreed, setAgreed] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
 
   const buyable = isBuyable(product);
@@ -59,13 +61,17 @@ export default function ProductPage({ product }) {
     )}`;
 
   async function checkout() {
+    if (!agreed) {
+      setError("Check the box to agree to the Terms of Sale before you buy.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: product.slug, options: selected, quantity }),
+        body: JSON.stringify({ slug: product.slug, options: selected, quantity, acceptedTerms: agreed }),
       });
       const data = await res.json();
       if (!res.ok || !data.url) throw new Error(data.error || "Checkout failed");
@@ -346,14 +352,40 @@ export default function ProductPage({ product }) {
               {/* CTA */}
               <div className="mt-8">
                 {buyable ? (
-                  <button
-                    type="button"
-                    onClick={checkout}
-                    disabled={busy}
-                    className="vx-btn vx-btn-primary w-full text-base py-4 disabled:opacity-60"
-                  >
-                    {busy ? "Opening checkout..." : "Buy Now"}
-                  </button>
+                  <>
+                    <label className="mb-4 flex items-start gap-3 text-sm text-white/80 leading-relaxed cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={agreed}
+                        onChange={(e) => {
+                          setAgreed(e.target.checked);
+                          if (e.target.checked) setError("");
+                        }}
+                        className="mt-1 h-5 w-5 shrink-0 accent-[#ff6a00]"
+                      />
+                      <span>
+                        I have read and agree to the{" "}
+                        <Link
+                          href={TERMS_PATH}
+                          target="_blank"
+                          rel="noopener"
+                          className="text-brand underline"
+                        >
+                          Terms of Sale
+                        </Link>
+                        , including the firearm safety warnings, assumption of
+                        risk, and limits of liability.
+                      </span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick={checkout}
+                      disabled={busy || !agreed}
+                      className="vx-btn vx-btn-primary w-full text-base py-4 disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {busy ? "Opening checkout..." : agreed ? "Buy Now" : "Agree to the terms to buy"}
+                    </button>
+                  </>
                 ) : (
                   <Link
                     href={`/contact?subject=${encodeURIComponent(product.name)}`}

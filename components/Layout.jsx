@@ -139,6 +139,9 @@ export default function Layout({ children }) {
               © {new Date().getFullYear()} Vigilux. All rights reserved.{" "}
               <Link href="/privacy" className="underline hover:text-white">
                 Privacy Policy
+              </Link>{" "}
+              <Link href="/terms" className="underline hover:text-white">
+                Terms of Sale
               </Link>
             </div>
             <div>

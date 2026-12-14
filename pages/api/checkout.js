@@ -3,6 +3,7 @@
 // server, never from the browser, so a buyer cannot edit the amount.
 // Uses Stripe's REST API directly, so there is no extra npm dependency.
 import { getProduct, isBuyable, SHIPPING } from "../../data/products";
+import { TERMS_VERSION, TERMS_PATH } from "../../data/terms";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -17,7 +18,13 @@ export default async function handler(req, res) {
       .json({ error: "Checkout is not live yet. Use the contact page to order." });
   }
 
-  const { slug, options = {}, quantity = 1 } = req.body || {};
+  const { slug, options = {}, quantity = 1, acceptedTerms } = req.body || {};
+  // No order goes to Stripe unless the buyer ticked the Terms of Sale box.
+  if (acceptedTerms !== true) {
+    return res
+      .status(400)
+      .json({ error: "You must agree to the Terms of Sale before you buy." });
+  }
   const product = getProduct(slug);
   if (!product || !isBuyable(product)) {
     return res.status(400).json({ error: "That item is not available." });
@@ -71,6 +78,14 @@ export default async function handler(req, res) {
   });
   form.set("metadata[slug]", product.slug);
   for (const [k, v] of Object.entries(chosen)) form.set(`metadata[${k}]`, v);
+  // Record the buyer's agreement on the order itself, and repeat it on the pay page.
+  form.set("metadata[terms_accepted]", "yes");
+  form.set("metadata[terms_version]", TERMS_VERSION);
+  form.set("metadata[terms_accepted_at]", new Date().toISOString());
+  form.set(
+    "custom_text[submit][message]",
+    `By paying, you confirm you agreed to the Vigilux [Terms of Sale](${origin}${TERMS_PATH}), including the firearm safety warnings and limits of liability.`
+  );
   form.set("success_url", `${origin}/shop/success`);
   form.set("cancel_url", `${origin}/shop/${product.slug}`);
 
