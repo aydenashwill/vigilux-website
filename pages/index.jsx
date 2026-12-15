@@ -204,6 +204,20 @@ export default function Home() {
             </Link>
           </div>
 
+          <figure className="mt-8 vx-card overflow-hidden">
+            <img
+              src="/images/home/edc-bench.jpg"
+              alt="Vigilux IWB sidecar holster with mag carrier on the workbench beside Vigilux stickers and a shipping box"
+              className="w-full h-auto"
+              width={1600}
+              height={1066}
+              loading="lazy"
+            />
+            <figcaption className="px-6 py-3 text-xs text-white/60">
+              Shown with a printed test-fit model, not a firearm.
+            </figcaption>
+          </figure>
+
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {products.slice(0, 3).map((p) => (
               <ProductCard key={p.slug} product={p} />
