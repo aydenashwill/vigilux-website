@@ -8,7 +8,7 @@
 // status:   "available" | "coming-soon" | "sold-out"
 
 export const SHIPPING = {
-  flatRateCents: 600, // flat US shipping per order
+  flatRateCents: 1200, // flat US shipping per order
   label: "Standard US Shipping",
   countries: ["US"],
 };
