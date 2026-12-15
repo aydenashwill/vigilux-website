@@ -69,6 +69,15 @@ export default async function handler(req, res) {
     String(SHIPPING.flatRateCents)
   );
   form.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "usd");
+  if (SHIPPING.express) {
+    form.set("shipping_options[1][shipping_rate_data][type]", "fixed_amount");
+    form.set("shipping_options[1][shipping_rate_data][display_name]", SHIPPING.express.label);
+    form.set(
+      "shipping_options[1][shipping_rate_data][fixed_amount][amount]",
+      String(SHIPPING.express.flatRateCents)
+    );
+    form.set("shipping_options[1][shipping_rate_data][fixed_amount][currency]", "usd");
+  }
   form.set("phone_number_collection[enabled]", "true");
   (product.checkoutFields || []).slice(0, 3).forEach((f, i) => {
     form.set(`custom_fields[${i}][key]`, f.key);

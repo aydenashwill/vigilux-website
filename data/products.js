@@ -10,6 +10,12 @@
 export const SHIPPING = {
   flatRateCents: 1200, // flat US shipping per order
   label: "Standard US Shipping",
+  // Paid upgrade offered at checkout. Transit time only: the clock starts when the order ships.
+  express: {
+    flatRateCents: 2000,
+    label: "FedEx 2-Day (2 business days once your order ships)",
+    shortLabel: "FedEx 2-Day",
+  },
   countries: ["US"],
 };
 

@@ -423,6 +423,8 @@ export default function ProductPage({ product, reviews }) {
                 <p>{product.leadTime}</p>
                 <p>
                   {SHIPPING.label}: {formatPrice(SHIPPING.flatRateCents)} flat.
+                  {SHIPPING.express &&
+                    ` ${SHIPPING.express.shortLabel} upgrade: ${formatPrice(SHIPPING.express.flatRateCents)}, chosen at checkout.`}{" "}
                   Secure checkout by Stripe.
                 </p>
               </div>
