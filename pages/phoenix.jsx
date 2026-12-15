@@ -1,20 +1,8 @@
 // pages/phoenix.jsx
 import Head from "next/head";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 
 export default function Phoenix() {
-  const [reduceMotion, setReduceMotion] = useState(false);
-
-  useEffect(() => {
-    // Respect "Reduce Motion" accessibility settings and avoid autoplay video for those users.
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setReduceMotion(mq.matches);
-    apply();
-    mq.addEventListener?.("change", apply);
-    return () => mq.removeEventListener?.("change", apply);
-  }, []);
-
   return (
     <>
       <Head>
@@ -27,35 +15,19 @@ export default function Phoenix() {
 
       <main className="bg-black text-white">
         {/* HERO (match About typography + layout) */}
-        <section className="relative isolate overflow-hidden">
-          <div className="absolute inset-0 -z-10">
-            {!reduceMotion ? (
-              <video
-                className="h-full w-full object-cover object-center brightness-[0.95]"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/video/phoenix-hero-poster.jpg"
-              >
-                <source src="/video/phoenix-hero.webm" type="video/webm" />
-                <source src="/video/phoenix-hero.mp4" type="video/mp4" />
-              </video>
-            ) : (
-              <img
-                src="/video/phoenix-hero-poster.jpg"
-                alt="Phoenix Overwatch operator and UAS payload"
-                className="h-full w-full object-cover object-center brightness-[0.95]"
-              />
-            )}
-
-            <div className="absolute inset-0 bg-black/60" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/70" />
-            <div className="absolute inset-0 [background:radial-gradient(60%_45%_at_50%_25%,rgba(255,255,255,0.08),transparent_60%)]" />
+        <section className="relative isolate overflow-hidden bg-black">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 py-12 sm:py-16 lg:grid-cols-2 lg:gap-10 lg:py-24">
+          <div className="lg:order-last">
+            <img
+              src="/images/phoenix/ground-station.jpg"
+              alt="Phoenix Overwatch handheld ground station with touchscreen, side-mounted radio with two antennas, and a red guarded switch"
+              className="w-full h-auto"
+              width={1800}
+              height={1226}
+            />
           </div>
 
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+          <div>
             <p className="text-sm tracking-[0.2em] uppercase text-white/80">
               Phoenix Overwatch
             </p>
@@ -92,6 +64,7 @@ export default function Phoenix() {
               </span>
             </div>
           </div>
+          </div>
         </section>
 
         {/* OVERVIEW */}
@@ -123,8 +96,8 @@ export default function Phoenix() {
         <section className="vx-container pt-16 sm:pt-20">
           <div className="vx-card overflow-hidden">
             <img
-              src="/images/phoenix/ground-station.jpg"
-              alt="Phoenix Overwatch handheld ground station with touchscreen, side-mounted radio with two antennas, and a red guarded switch"
+              src="/images/phoenix/prototype-bench.jpg"
+              alt="Phoenix prototype thermal camera pod beside the handheld ground station on the workbench"
               className="w-full h-auto"
               loading="lazy"
             />
@@ -133,8 +106,8 @@ export default function Phoenix() {
                 Prototype Hardware
               </div>
               <p className="mt-3 text-white/75 leading-relaxed">
-                The handheld ground station. Housings are designed and 3D
-                printed in-house.
+                The thermal camera pod and handheld ground station on the bench.
+                Housings are designed and 3D printed in-house.
               </p>
             </div>
           </div>
