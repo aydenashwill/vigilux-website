@@ -123,8 +123,8 @@ export default function Phoenix() {
         <section className="vx-container pt-16 sm:pt-20">
           <div className="vx-card overflow-hidden">
             <img
-              src="/images/phoenix/prototype-bench.jpg"
-              alt="Phoenix prototype thermal camera pod beside the handheld ground station on the workbench"
+              src="/images/phoenix/ground-station.jpg"
+              alt="Phoenix Overwatch handheld ground station with touchscreen, side-mounted radio with two antennas, and a red guarded switch"
               className="w-full h-auto"
               loading="lazy"
             />
@@ -133,8 +133,8 @@ export default function Phoenix() {
                 Prototype Hardware
               </div>
               <p className="mt-3 text-white/75 leading-relaxed">
-                The thermal camera pod and handheld ground station on the bench.
-                Housings are designed and 3D printed in-house.
+                The handheld ground station. Housings are designed and 3D
+                printed in-house.
               </p>
             </div>
           </div>
