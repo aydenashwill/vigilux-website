@@ -78,7 +78,12 @@ export const products = [
       "/images/products/holster/holster-02-front-low.jpg",
       "/images/products/holster/holster-04-flat.jpg",
       "/images/products/holster/holster-05-back.jpg",
+      "/images/products/holster/holster-06-sidecar-bench.jpg",
     ],
+    imageCaptions: {
+      "/images/products/holster/holster-06-sidecar-bench.jpg":
+        "Shown with a printed test-fit model, not a firearm.",
+    },
     description:
       "A complete inside-the-waistband sidecar holster with mag carrier and claw, built per order for your pistol. For anyone who would rather skip the conversion. Don't see your setup? Use the Custom build tab.",
     bullets: [

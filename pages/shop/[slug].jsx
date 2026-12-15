@@ -119,6 +119,11 @@ export default function ProductPage({ product }) {
                   <ProductImage product={product} />
                 )}
               </div>
+              {product.imageCaptions?.[images[activeImage]] && (
+                <p className="mt-2 text-xs text-white/60">
+                  {product.imageCaptions[images[activeImage]]}
+                </p>
+              )}
               {images.length > 1 && (
                 <div className="mt-3 grid grid-cols-5 gap-3">
                   {images.map((src, i) => (
