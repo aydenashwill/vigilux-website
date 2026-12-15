@@ -9,6 +9,7 @@ const SECTIONS = [
     body: [
       "When you place an order: your name, email, phone number, shipping address, and the options you chose for your product.",
       "When you email us: your email address and whatever you include in the message, such as a photo of your holster.",
+      "When you leave a review: your name, the email you ordered with, your rating, and what you wrote. Reviews we post show your first name and last initial only. Your email is never shown.",
       "We do not collect or store your card number. Payments are processed by Stripe, and your card details go directly to them.",
     ],
   },
@@ -61,7 +62,7 @@ export default function Privacy() {
           <h1 className="mt-4 font-heading uppercase tracking-[0.10em] text-4xl md:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mt-4 text-sm text-white/55">Effective December 1, 2026</p>
+          <p className="mt-4 text-sm text-white/55">Effective December 15, 2026</p>
 
           <p className="mt-8 text-white/80 leading-relaxed max-w-3xl">
             This policy covers vigilux.co and orders placed through it. It

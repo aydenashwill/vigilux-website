@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
+import { ReviewCard } from "../components/Reviews";
+import { getPublicReviews } from "../lib/reviews";
 
 const AREAS = [
   {
@@ -37,7 +39,16 @@ const PRINCIPLES = [
   ["Production Credibility", "Controlled BOM, traveler, acceptance checklist, and traceability focus."],
 ];
 
-export default function Home() {
+export async function getStaticProps() {
+  // Best three: highest rated first, newest first within a rating.
+  const reviews = (await getPublicReviews())
+    .filter((r) => r.rating >= 4)
+    .sort((a, b) => b.rating - a.rating || (a.createdAt < b.createdAt ? 1 : -1))
+    .slice(0, 3);
+  return { props: { reviews }, revalidate: 300 };
+}
+
+export default function Home({ reviews = [] }) {
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
@@ -224,6 +235,20 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        {/* CUSTOMER REVIEWS (only once there are approved reviews) */}
+        {reviews.length > 0 && (
+          <section className="vx-container pb-20">
+            <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
+              From Our Customers
+            </h2>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {reviews.map((r) => (
+                <ReviewCard key={r.id} review={r} showProduct />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* CONTACT CTA */}
         <section className="vx-container pb-24">

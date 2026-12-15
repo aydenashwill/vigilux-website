@@ -14,6 +14,8 @@ import {
   SHIPPING,
 } from "../../data/products";
 import { TERMS_PATH } from "../../data/terms";
+import Reviews from "../../components/Reviews";
+import { getPublicReviews } from "../../lib/reviews";
 
 const CONTACT_EMAIL = "aydenashwill@vigilux.co";
 const fieldClass =
@@ -26,11 +28,13 @@ export function getStaticPaths() {
   };
 }
 
-export function getStaticProps({ params }) {
-  return { props: { product: getProduct(params.slug) } };
+export async function getStaticProps({ params }) {
+  const reviews = await getPublicReviews(params.slug);
+  // Rebuilt at most every 5 minutes, and right away when a review is approved.
+  return { props: { product: getProduct(params.slug), reviews }, revalidate: 300 };
 }
 
-export default function ProductPage({ product }) {
+export default function ProductPage({ product, reviews }) {
   const [selected, setSelected] = useState(() =>
     Object.fromEntries(product.options.map((o) => [o.name, o.values[0]]))
   );
@@ -431,6 +435,8 @@ export default function ProductPage({ product }) {
             </div>
           </div>
         </section>
+
+        <Reviews reviews={reviews} slug={product.slug} />
       </main>
     </>
   );
