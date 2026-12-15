@@ -125,7 +125,7 @@ export default function ProductPage({ product }) {
                 </p>
               )}
               {images.length > 1 && (
-                <div className="mt-3 grid grid-cols-5 gap-3">
+                <div className={`mt-3 grid gap-3 ${images.length > 5 ? "grid-cols-6" : "grid-cols-5"}`}>
                   {images.map((src, i) => (
                     <button
                       key={src}
@@ -139,6 +139,7 @@ export default function ProductPage({ product }) {
                       <img
                         src={src}
                         alt=""
+                        style={{ objectPosition: product.imageFocus?.[src] }}
                         className={[
                           "w-full h-full",
                           isCoverImage(src) || isPhotoImage(src) ? "object-cover" : "object-contain p-1",

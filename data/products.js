@@ -74,12 +74,16 @@ export const products = [
     category: "Holsters",
     images: [
       "/images/products/holster/holster-01-front.jpg",
+      "/images/products/holster/holster-06-sidecar-bench.jpg",
       "/images/products/holster/holster-03-angle.jpg",
       "/images/products/holster/holster-02-front-low.jpg",
       "/images/products/holster/holster-04-flat.jpg",
       "/images/products/holster/holster-05-back.jpg",
-      "/images/products/holster/holster-06-sidecar-bench.jpg",
     ],
+    // Where to center the square thumbnail crop for photos whose subject is off center.
+    imageFocus: {
+      "/images/products/holster/holster-06-sidecar-bench.jpg": "22% 50%",
+    },
     imageCaptions: {
       "/images/products/holster/holster-06-sidecar-bench.jpg":
         "Shown with a printed test-fit model, not a firearm.",
@@ -127,9 +131,9 @@ export const products = [
     status: "available",
     category: "Harnesses",
     images: [
+      "/images/products/chest-harness/chest-harness-01-mount-side.jpg",
       "/images/products/chest-harness/chest-harness-04-strap.jpg",
       "/images/products/chest-harness/chest-harness-03-holster-on.jpg",
-      "/images/products/chest-harness/chest-harness-01-mount-side.jpg",
       "/images/products/chest-harness/chest-harness-02-holster-off.jpg",
       "/images/products/chest-harness/chest-harness-05-logo.jpg",
     ],
