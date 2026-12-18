@@ -95,12 +95,24 @@ export default function Phoenix() {
         {/* PROTOTYPE HARDWARE */}
         <section className="vx-container pt-16 sm:pt-20">
           <div className="vx-card overflow-hidden">
-            <img
-              src="/images/phoenix/prototype-bench.jpg"
-              alt="Phoenix prototype thermal camera pod beside the handheld ground station on the workbench"
-              className="w-full h-auto"
-              loading="lazy"
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2">
+              <img
+                src="/images/phoenix/system-bench.jpg"
+                alt="Phoenix Overwatch handheld ground station with its radio and two antennas, beside the thermal camera air unit on the workbench"
+                className="w-full h-auto"
+                width={1600}
+                height={1201}
+                loading="lazy"
+              />
+              <img
+                src="/images/phoenix/air-unit-front.jpg"
+                alt="Front of the Phoenix thermal camera air unit: black printed housing with the thermal lens centered and an antenna on each side"
+                className="w-full h-auto"
+                width={1600}
+                height={1201}
+                loading="lazy"
+              />
+            </div>
             <div className="p-6">
               <div className="text-sm uppercase tracking-[0.18em] text-white/80">
                 Prototype Hardware
