@@ -125,9 +125,24 @@ export default function Phoenix() {
           </div>
         </section>
 
-        {/* AIR UNIT ASSEMBLY (CAD animation) */}
+        {/* AIR UNIT ASSEMBLY */}
         <section className="vx-container pt-16 sm:pt-20">
-          <div className="vx-card overflow-hidden">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-10 bg-brand" aria-hidden="true" />
+            <p className="text-sm tracking-[0.2em] uppercase text-brand">
+              Air Unit
+            </p>
+          </div>
+          <h2 className="mt-4 text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
+            Serviceable by Design
+          </h2>
+          <p className="mt-3 vx-muted max-w-3xl">
+            The housing closes around the camera body in separate printed parts.
+            Each one comes off on its own, so a damaged piece gets swapped
+            without rebuilding the pod.
+          </p>
+
+          <div className="mt-8 vx-card overflow-hidden border-t-2 border-t-brand shadow-vx">
             <video
               className="block w-full h-auto bg-black motion-reduce:hidden"
               autoPlay
@@ -138,7 +153,7 @@ export default function Phoenix() {
               poster="/video/phoenix-assembly-poster.jpg"
               width={1920}
               height={1080}
-              aria-label="CAD animation of the Phoenix air unit housing assembling: side cover, gimbal bracket, tilt servo, bottom plate, and lower housing closing around the camera body"
+              aria-label="CAD animation of the Phoenix air unit housing assembling: side cover, gimbal bracket, tilt servo, base plate, and lower housing closing around the camera body"
             >
               <source src="/video/phoenix-assembly.mp4" type="video/mp4" />
             </video>
@@ -150,17 +165,24 @@ export default function Phoenix() {
               height={1080}
               loading="lazy"
             />
-            <div className="p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Air Unit Assembly
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                The air unit housing goes together from separate printed parts
-                around the camera body, with a single-axis tilt gimbal. Built to
-                be opened up and serviced.
-              </p>
+
+            <div className="grid grid-cols-2 gap-px bg-white/10 border-t border-white/10 md:grid-cols-4">
+              {[
+                ["01", "Side Cover"],
+                ["02", "Gimbal Bracket"],
+                ["03", "Tilt Servo"],
+                ["04", "Base and Lower Housing"],
+              ].map(([num, label]) => (
+                <div key={num} className="bg-ink p-5">
+                  <div className="font-heading text-sm font-semibold tracking-[0.2em] text-brand">
+                    {num}
+                  </div>
+                  <div className="mt-2 text-sm uppercase tracking-[0.18em] text-white/85">
+                    {label}
+                  </div>
+                </div>
+              ))}
             </div>
-            <p className="px-6 pb-5 text-xs text-white/50">CAD animation.</p>
           </div>
         </section>
 
