@@ -2,147 +2,164 @@
 import Head from "next/head";
 import Link from "next/link";
 
+// One heading style for every section on the page (matches the homepage sections).
+const H2 = "mt-4 text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]";
+const LABEL = "text-sm uppercase tracking-[0.18em] text-white/90";
+const BODY = "mt-2 text-white/70 leading-relaxed";
+
+function Kicker({ children }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="h-px w-10 bg-brand" aria-hidden="true" />
+      <p className="text-sm tracking-[0.2em] uppercase text-brand">{children}</p>
+    </div>
+  );
+}
+
+const STEPS = [
+  [
+    "01",
+    "Mount It",
+    "The air unit attaches to the airframe as one self-contained pod. Nothing plugs into the drone.",
+  ],
+  [
+    "02",
+    "Its Own Link",
+    "Thermal video travels on the Phoenix radio link, separate from the DJI link, so the drone's own control and video are left alone.",
+  ],
+  [
+    "03",
+    "Watch and Record",
+    "The picture comes up on the handheld. Change palettes, zoom, track the hottest spot, and save photos and video.",
+  ],
+];
+
 export default function Phoenix() {
   return (
     <>
       <Head>
-        <title>Phoenix Overwatch | Vigilux</title>
+        <title>Phoenix Overwatch | Thermal for the DJI Drone You Already Own | Vigilux</title>
         <meta
           name="description"
-          content="Phoenix Overwatch is a low-SWaP thermal ISR payload designed for rapid integration, operator-controlled workflows, and validated performance."
+          content="Phoenix Overwatch is a self-contained thermal camera payload and handheld viewer that adds thermal to DJI drones that shipped without it."
         />
       </Head>
 
       <main className="bg-black text-white">
-        {/* HERO (match About typography + layout) */}
+        {/* HERO */}
         <section className="relative isolate overflow-hidden bg-black">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 py-12 sm:py-16 lg:grid-cols-2 lg:gap-10 lg:py-24">
-          <div className="lg:order-last">
-            <img
-              src="/images/phoenix/ground-station.jpg"
-              alt="Phoenix Overwatch handheld ground station with touchscreen, side-mounted radio with two antennas, and a red guarded switch"
-              className="w-full h-auto"
-              width={1800}
-              height={1226}
-            />
-          </div>
-
-          <div>
-            <p className="text-sm tracking-[0.2em] uppercase text-white/80">
-              Phoenix Overwatch
-            </p>
-
-            <h1 className="mt-4 max-w-5xl text-4xl font-semibold tracking-tight sm:text-5xl [text-wrap:balance]">
-              Low-SWaP Thermal ISR, Built for Reality
-            </h1>
-
-            <p className="mt-5 max-w-3xl lg:max-w-4xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
-              A rugged, under-slung thermal relay payload engineered for rapid UAS
-              integration, repeatable demos, and operator-controlled workflows, without
-              unnecessary complexity.
-            </p>
-
-            {/* Single CTA set (no repeats elsewhere on the page) */}
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/contact" className="vx-btn vx-btn-primary">
-                Request a Demo
-              </Link>
-              <Link href="/brief" className="vx-btn">
-                Capability Brief
-              </Link>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs tracking-wide text-white/80">
-                Design-to-cost
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs tracking-wide text-white/80">
-                Validation-driven
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs tracking-wide text-white/80">
-                Operator-controlled
-              </span>
-            </div>
-          </div>
-          </div>
-        </section>
-
-        {/* OVERVIEW */}
-        <section className="vx-container pt-16 sm:pt-20">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Payload-First Design
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Optimized for under-slung mounting on small UAS platforms with minimal
-                integration friction.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Operator-Controlled
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                No black boxes. Clear controls, repeatable results, and documented
-                performance.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* PROTOTYPE HARDWARE */}
-        <section className="vx-container pt-16 sm:pt-20">
-          <div className="vx-card overflow-hidden">
-            <div className="grid grid-cols-1 md:grid-cols-2">
+            <div className="lg:order-last">
               <img
-                src="/images/phoenix/system-bench.jpg"
-                alt="Phoenix Overwatch handheld ground station with its radio and two antennas, beside the thermal camera air unit on the workbench"
+                src="/images/phoenix/ground-station.jpg"
+                alt="Phoenix Overwatch handheld viewer with touchscreen, side-mounted radio with two antennas, and a red guarded switch"
                 className="w-full h-auto"
-                width={1600}
-                height={1201}
-                loading="lazy"
+                width={1800}
+                height={1226}
               />
+            </div>
+
+            <div>
+              <p className="text-sm tracking-[0.2em] uppercase text-white/80">
+                Phoenix Overwatch
+              </p>
+
+              <h1 className="mt-4 max-w-5xl text-4xl font-semibold tracking-tight sm:text-5xl [text-wrap:balance]">
+                Add Thermal to the DJI Drone You Already Own
+              </h1>
+
+              <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
+                Phoenix is a thermal camera payload and handheld viewer for DJI
+                drones that shipped without thermal. It rides along as its own
+                self-contained system and never touches the drone&apos;s controls.
+              </p>
+
+              <div className="mt-10">
+                <Link href="/contact" className="vx-btn vx-btn-primary">
+                  Ask About Availability
+                </Link>
+              </div>
+
+              <p className="mt-6 text-sm text-white/60">
+                Prototype in development. Designed and built in Southaven, Mississippi.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* WHAT YOU GET */}
+        <section className="vx-container pt-16 sm:pt-20">
+          <Kicker>The System</Kicker>
+          <h2 className={H2}>What You Get</h2>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+            <figure>
               <img
                 src="/images/phoenix/air-unit-front.jpg"
-                alt="Front of the Phoenix thermal camera air unit: black printed housing with the thermal lens centered and an antenna on each side"
+                alt="Front of the Phoenix air unit: black printed housing with the thermal lens centered and an antenna on each side"
                 className="w-full h-auto"
                 width={1600}
                 height={1201}
                 loading="lazy"
               />
-            </div>
-            <div className="p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Prototype Hardware
+              <figcaption className="mt-4">
+                <div className={LABEL}>Air Unit</div>
+                <p className={BODY}>
+                  The pod that flies. Thermal camera on a single-axis tilt
+                  gimbal, with its own radio and battery inside.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <img
+                src="/images/phoenix/system-bench.jpg"
+                alt="Phoenix handheld viewer with its radio and two antennas, beside the air unit on the workbench"
+                className="w-full h-auto"
+                width={1600}
+                height={1201}
+                loading="lazy"
+              />
+              <figcaption className="mt-4">
+                <div className={LABEL}>Handheld Viewer</div>
+                <p className={BODY}>
+                  The screen in your hands. A touchscreen with its own radio
+                  that shows and records the thermal picture. No phone needed.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section className="vx-container pt-16 sm:pt-24">
+          <Kicker>How It Works</Kicker>
+          <h2 className={H2}>A Separate System That Rides Along</h2>
+
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
+            {STEPS.map(([num, title, body]) => (
+              <div key={num} className="border-t border-white/15 pt-5">
+                <div className="font-heading text-sm font-semibold tracking-[0.2em] text-brand">
+                  {num}
+                </div>
+                <div className={`mt-3 ${LABEL}`}>{title}</div>
+                <p className={BODY}>{body}</p>
               </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                The thermal camera pod and handheld ground station on the bench.
-                Housings are designed and 3D printed in-house.
-              </p>
-            </div>
+            ))}
           </div>
         </section>
 
         {/* AIR UNIT ASSEMBLY */}
-        <section className="vx-container pt-16 sm:pt-20">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-10 bg-brand" aria-hidden="true" />
-            <p className="text-sm tracking-[0.2em] uppercase text-brand">
-              Air Unit
-            </p>
-          </div>
-          <h2 className="mt-4 text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-            Serviceable by Design
-          </h2>
+        <section className="vx-container pt-16 sm:pt-24">
+          <Kicker>Air Unit</Kicker>
+          <h2 className={H2}>Serviceable by Design</h2>
           <p className="mt-3 vx-muted max-w-3xl">
             The housing closes around the camera body in separate printed parts.
             Each one comes off on its own, so a damaged piece gets swapped
             without rebuilding the pod.
           </p>
 
-          <div className="mt-8 vx-card overflow-hidden border-t-2 border-t-brand shadow-vx">
+          <div className="mt-8 overflow-hidden border border-white/10">
             <video
               className="block w-full h-auto bg-black motion-reduce:hidden"
               autoPlay
@@ -165,152 +182,62 @@ export default function Phoenix() {
               height={1080}
               loading="lazy"
             />
-
-            <div className="grid grid-cols-2 gap-px bg-white/10 border-t border-white/10 md:grid-cols-4">
-              {[
-                ["01", "Side Cover"],
-                ["02", "Gimbal Bracket"],
-                ["03", "Tilt Servo"],
-                ["04", "Base and Lower Housing"],
-              ].map(([num, label]) => (
-                <div key={num} className="bg-ink p-5">
-                  <div className="font-heading text-sm font-semibold tracking-[0.2em] text-brand">
-                    {num}
-                  </div>
-                  <div className="mt-2 text-sm uppercase tracking-[0.18em] text-white/85">
-                    {label}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
-        {/* CAPABILITIES (merged from the former Capabilities page) */}
-        <section id="capabilities" className="vx-container py-16 sm:py-20 scroll-mt-24">
-          <p className="text-sm tracking-[0.2em] uppercase text-white/80">
-            Capabilities
-          </p>
-          <h2 className="mt-4 max-w-4xl text-3xl font-semibold tracking-tight sm:text-4xl [text-wrap:balance]">
-            Operator-Controlled Thermal Workflows
-          </h2>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg [text-wrap:pretty]">
-            Built for field usability: rugged viewing and recording, practical video
-            paths, and validation-first integration. Designed to demonstrate
-            measurable performance, not just claim it.
-          </p>
+        {/* HANDHELD SOFTWARE */}
+        <section className="vx-container pt-16 sm:pt-24">
+          <Kicker>Handheld Viewer</Kicker>
+          <h2 className={H2}>What You See on the Screen</h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Rugged Ground Workflow
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Viewing and recording optimized for repeatable field demos and operator confidence.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Practical Video Paths
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                CVBS baseline for broad compatibility, with optional IP workflows where required.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Operator-Assisted Overlays
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Clean UI with REC/LINK/BAT/GPS/MODE plus optional supervised tracking overlays.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Integration-First Design
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Standardized interfaces and a repeatable installation approach for small UAS platforms.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Validation Plan
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Measured targets for dropout rate, reacquisition time, bitrate stability, and usability.
-              </p>
-            </div>
-
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                Production Credibility
-              </div>
-              <p className="mt-3 text-white/75 leading-relaxed">
-                Controlled BOM, traveler, per-unit acceptance checklist, and traceability posture.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* GROUND STATION SOFTWARE */}
-        <section className="vx-container pb-16 sm:pb-20">
-          <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-            Ground Station Software
-          </h2>
-          <p className="mt-3 vx-muted max-w-3xl">
-            The operator display that runs on the handheld ground station.
-          </p>
-
-          <div className="mt-8 vx-card overflow-hidden">
+          <div className="mt-8 overflow-hidden border border-white/10">
             <img
               src="/images/phoenix/ground-ui.png"
-              alt="Phoenix ground station display showing a thermal view with link status, palette scale, and touch buttons for palette, zoom, detail, track, snap, and record"
+              alt="Phoenix handheld display showing a thermal view with link status, palette scale, and touch buttons for palette, zoom, detail, track, snap, and record"
               className="w-full h-auto"
               loading="lazy"
             />
-            <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                  Live Thermal Display
-                </div>
-                <p className="mt-3 text-white/75 leading-relaxed">
-                  Six color palettes, 1x to 4x digital zoom, and detail enhancement that
-                  cleans up and sharpens the upscaled picture. Every control is one tap.
-                </p>
-              </div>
-              <div>
-                <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                  Hot Spot Tracking and Capture
-                </div>
-                <p className="mt-3 text-white/75 leading-relaxed">
-                  A reticle follows the hottest point in view. Link status and frame rate
-                  stay on screen, and photos and video record straight to the ground station.
-                </p>
-              </div>
+          </div>
+          <p className="mt-3 text-xs text-white/50">Screen image simulated.</p>
+
+          <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-2">
+            <div>
+              <div className={LABEL}>Live Thermal Display</div>
+              <p className={BODY}>
+                Six color palettes, 1x to 4x digital zoom, and detail enhancement that
+                cleans up and sharpens the upscaled picture. Every control is one tap.
+              </p>
             </div>
-            <p className="px-6 pb-5 text-xs text-white/50">Screen image simulated.</p>
+            <div>
+              <div className={LABEL}>Hot Spot Tracking and Capture</div>
+              <p className={BODY}>
+                A reticle follows the hottest point in view. Link status and frame rate
+                stay on screen, and photos and video record straight to the handheld.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* SUPPORTING CTA (no buttons, no duplicates) */}
-        <section className="vx-container pb-16 sm:pb-20">
-          <div className="vx-card p-8 sm:p-12 relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur">
-            <div className="absolute inset-0 bg-gradient-to-br from-black via-black/90 to-black" />
+        {/* COMPATIBILITY + CLOSE */}
+        <section className="vx-container py-16 sm:py-24">
+          <div className="border-t border-white/15 pt-10">
+            <Kicker>Compatibility</Kicker>
+            <h2 className={H2}>Built for DJI Drones Without Thermal</h2>
+            <p className="mt-3 vx-muted max-w-3xl">
+              First mounts in development for the Mavic 2 Pro, Mavic 3 and Air 3.
+              Flying something else? Tell us what you have.
+            </p>
 
-            <div className="relative z-10">
-              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight [text-wrap:balance]">
-                Ready to evaluate Phoenix Overwatch?
-              </h2>
-              <p className="mt-3 text-white/80 max-w-3xl lg:max-w-4xl leading-relaxed [text-wrap:pretty]">
-                Review integration details, validation approach, and measured performance
-                targets through the demo request or capability brief above.
-              </p>
+            <div className="mt-8">
+              <Link href="/contact" className="vx-btn vx-btn-primary">
+                Ask About Availability
+              </Link>
             </div>
+
+            <p className="mt-10 text-xs text-white/40">
+              DJI, Mavic and Air are trademarks of SZ DJI Technology Co., Ltd.
+              Vigilux is not affiliated with or endorsed by DJI.
+            </p>
           </div>
         </section>
       </main>
