@@ -1,6 +1,32 @@
 // pages/about.jsx
 import Head from "next/head";
-import { H2, LABEL, RULED, Kicker, PageKicker } from "../components/ui";
+import Link from "next/link";
+import { H2, LABEL, BODY, RULED, Kicker, PageKicker } from "../components/ui";
+
+const AREAS = [
+  {
+    title: "Drone Thermal",
+    status: "Prototype in development",
+    body: "Phoenix Overwatch, a thermal camera payload and handheld viewer that adds thermal to DJI drones that shipped without it.",
+    href: "/phoenix",
+    cta: "Phoenix Overwatch",
+  },
+  {
+    title: "Radios & Comms",
+    status: "In exploration",
+    body: "Radio links and data paths for teams working where commercial networks are thin or absent.",
+  },
+  {
+    title: "Off-Grid Ground Stations",
+    status: "In exploration",
+    body: "Portable, self-powered ground stations for viewing, recording, and relaying data away from infrastructure.",
+  },
+  {
+    title: "Wearable Sensing",
+    status: "Concept",
+    body: "Compact body-worn sensors, including through-wall radar concepts, that add awareness without adding burden.",
+  },
+];
 
 const PRIORITIES = [
   "Operational reliability and repeatable performance",
@@ -76,6 +102,33 @@ export default function About() {
                 </ul>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* WHAT WE BUILD (moved here from the homepage) */}
+        <section className="vx-container pt-16 sm:pt-24">
+          <Kicker>Development</Kicker>
+          <h2 className={H2}>What We Build</h2>
+          <p className="mt-3 vx-muted max-w-3xl">
+            One engineer, one bench, and a bias for working hardware. These are
+            the areas Vigilux is developing, with an honest status on each.
+          </p>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+            {AREAS.map((a) => (
+              <div key={a.title} className={`${RULED} flex flex-col`}>
+                <div className="text-xs uppercase tracking-[0.18em] text-brand">
+                  {a.status}
+                </div>
+                <div className={`mt-3 ${LABEL}`}>{a.title}</div>
+                <p className={`${BODY} flex-1`}>{a.body}</p>
+                {a.href && (
+                  <Link href={a.href} className="mt-4 text-brand hover:underline">
+                    {a.cta} &rarr;
+                  </Link>
+                )}
+              </div>
+            ))}
           </div>
         </section>
 

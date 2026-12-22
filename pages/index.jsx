@@ -6,38 +6,12 @@ import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
 import { ReviewCard } from "../components/Reviews";
 import { getPublicReviews } from "../lib/reviews";
-import { H1, H2, LABEL, BODY, RULED, Kicker, PageKicker } from "../components/ui";
+import { H1, H2, Kicker, PageKicker } from "../components/ui";
 
-const AREAS = [
-  {
-    title: "Drone Thermal",
-    status: "Prototype in development",
-    body: "Phoenix Overwatch, a thermal camera payload and handheld viewer that adds thermal to DJI drones that shipped without it.",
-    href: "/phoenix",
-    cta: "Phoenix Overwatch",
-  },
-  {
-    title: "Radios & Comms",
-    status: "In exploration",
-    body: "Radio links and data paths for teams working where commercial networks are thin or absent.",
-  },
-  {
-    title: "Off-Grid Ground Stations",
-    status: "In exploration",
-    body: "Portable, self-powered ground stations for viewing, recording, and relaying data away from infrastructure.",
-  },
-  {
-    title: "Wearable Sensing",
-    status: "Concept",
-    body: "Compact body-worn sensors, including through-wall radar concepts, that add awareness without adding burden.",
-  },
-];
-
-const PRINCIPLES = [
-  ["Working Hardware First", "Build the system, prove it on the bench and in the field, then talk about it."],
-  ["Off-the-Shelf Where It Counts", "Proven components integrated into something better, instead of reinventing parts that already exist."],
-  ["Rapid Integration", "Designed for low-friction installs with standardized interfaces."],
-  ["Production Credibility", "Controlled BOM, traveler, acceptance checklist, and traceability focus."],
+const PHOENIX_POINTS = [
+  "A thermal camera pod that mounts to the airframe and plugs into nothing",
+  "Its own video link, separate from the drone's",
+  "A handheld touchscreen viewer, so you are not flying off a phone",
 ];
 
 export async function getStaticProps() {
@@ -64,10 +38,10 @@ export default function Home({ reviews = [] }) {
   return (
     <>
       <Head>
-        <title>Vigilux</title>
+        <title>Vigilux | Thermal for the Drone You Already Fly</title>
         <meta
           name="description"
-          content="Vigilux is a technology development company: thermal ISR, radios, off-grid ground stations, wearable sensing, and EDC gear, designed and built in house."
+          content="Vigilux builds Phoenix Overwatch, a thermal camera payload and handheld viewer for DJI drones that shipped without thermal, plus holsters and EDC gear made to order in Southaven, Mississippi."
         />
       </Head>
 
@@ -109,79 +83,80 @@ export default function Home({ reviews = [] }) {
 
           {/* Increased bottom padding to extend hero down the page */}
           <div className="mx-auto max-w-6xl px-6 pt-20 pb-32 sm:pt-28 sm:pb-44">
-            <PageKicker>The Light That Never Sleeps</PageKicker>
+            <PageKicker>Phoenix Overwatch</PageKicker>
 
-            <h1 className={H1}>
-              Technology Development for the Field
-            </h1>
+            <h1 className={H1}>Thermal for the Drone You Already Fly</h1>
 
-            <p className="mt-5 max-w-3xl lg:max-w-4xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
-              Vigilux designs, builds, and tests hardware in house: sensors, radios,
-              ground stations, and the gear you carry every day.
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
+              Phoenix adds a thermal camera and a handheld viewer to DJI drones
+              that shipped without one. Designed and built in Southaven,
+              Mississippi.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href="#development" className="vx-btn vx-btn-primary">
-                What We Build
-              </a>
-              <Link href="/shop" className="vx-btn">
-                Shop EDC
+              <Link href="/phoenix" className="vx-btn vx-btn-primary">
+                See Phoenix
               </Link>
+              <a href="#gear" className="vx-btn">
+                Shop EDC Gear
+              </a>
             </div>
           </div>
         </section>
 
-        {/* DEVELOPMENT AREAS */}
-        <section id="development" className="vx-container pt-20 scroll-mt-24">
-          <Kicker>Development</Kicker>
-          <h2 className={H2}>What We Build</h2>
-          <p className="mt-3 vx-muted max-w-3xl">
-            One engineer, one bench, and a bias for working hardware. These are
-            the areas Vigilux is developing, with an honest status on each.
-          </p>
+        {/* PHOENIX */}
+        <section className="vx-container pt-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div className="overflow-hidden border border-white/10">
+              <img
+                src="/images/phoenix/system-bench.jpg"
+                alt="Phoenix handheld viewer with its radio and two antennas, beside the thermal air unit on the workbench"
+                className="w-full h-auto"
+                width={1600}
+                height={1201}
+                loading="lazy"
+              />
+            </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
-            {AREAS.map((a) => (
-              <div key={a.title} className={`${RULED} flex flex-col`}>
-                <div className="text-xs uppercase tracking-[0.18em] text-brand">
-                  {a.status}
-                </div>
-                <div className={`mt-3 ${LABEL}`}>{a.title}</div>
-                <p className={`${BODY} flex-1`}>{a.body}</p>
-                {a.href && (
-                  <Link href={a.href} className="mt-4 text-brand hover:underline">
-                    {a.cta} &rarr;
-                  </Link>
-                )}
+            <div>
+              <Kicker>Prototype in Development</Kicker>
+              <h2 className={H2}>See Heat From the Air</h2>
+              <p className="mt-3 vx-muted leading-relaxed">
+                Your drone flies fine. It just can&apos;t see heat. Phoenix rides
+                along as its own system and puts a live thermal picture in your
+                hands.
+              </p>
+
+              <ul className="mt-6 space-y-3 text-white/80">
+                {PHOENIX_POINTS.map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="mt-[0.7em] h-px w-4 shrink-0 bg-brand" aria-hidden="true" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link href="/contact" className="vx-btn vx-btn-primary">
+                  Ask About Availability
+                </Link>
+                <Link href="/phoenix" className="vx-btn">
+                  How It Works
+                </Link>
               </div>
-            ))}
+            </div>
           </div>
         </section>
 
-        {/* HOW WE WORK */}
-        <section className="vx-container pt-16 sm:pt-24">
-          <Kicker>Approach</Kicker>
-          <h2 className={H2}>How We Work</h2>
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-            {PRINCIPLES.map(([title, text]) => (
-              <div key={title} className={RULED}>
-                <div className={LABEL}>{title}</div>
-                <p className={BODY}>{text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* EDC GEAR */}
-        <section className="vx-container pt-16 sm:pt-24 pb-20">
+        {/* EDC GEAR: what can be bought today */}
+        <section id="gear" className="vx-container pt-16 sm:pt-24 pb-20 scroll-mt-24">
           <div className="flex items-end justify-between gap-6 flex-wrap">
             <div>
-              <Kicker>Shop</Kicker>
-              <h2 className={H2}>EDC Gear</h2>
+              <Kicker>Available Now</Kicker>
+              <h2 className={H2}>EDC Gear, Made to Order</h2>
               <p className="mt-3 vx-muted max-w-3xl">
-                The same bench also turns out holsters, mounts, and carry gear.
-                Designed, printed, and tested in house. Small batches, made to
-                order.
+                Holsters, mounts, and carry gear off the same bench. Printed,
+                fitted, and tested in house, then shipped to you.
               </p>
             </div>
 
@@ -190,7 +165,13 @@ export default function Home({ reviews = [] }) {
             </Link>
           </div>
 
-          <figure className="mt-8">
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.slice(0, 3).map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+
+          <figure className="mt-10">
             <div className="overflow-hidden border border-white/10">
               <img
                 src="/images/home/edc-bench.jpg"
@@ -205,12 +186,6 @@ export default function Home({ reviews = [] }) {
               Shown with a printed test-fit model, not a firearm.
             </figcaption>
           </figure>
-
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.slice(0, 3).map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
         </section>
 
         {/* CUSTOMER REVIEWS (only once there are approved reviews) */}
@@ -226,22 +201,23 @@ export default function Home({ reviews = [] }) {
           </section>
         )}
 
-        {/* CONTACT CTA */}
+        {/* CLOSE */}
         <section className="vx-container pb-24">
           <div className="border-t border-white/15 pt-10">
-            <Kicker>Contact</Kicker>
-            <h2 className={H2}>Have a Problem Worth Building For?</h2>
+            <Kicker>One Bench</Kicker>
+            <h2 className={H2}>Built in Southaven, Mississippi</h2>
             <p className="mt-3 vx-muted max-w-2xl">
-              Integration work, a prototype you need stood up, or a question
-              about an order. Start a conversation.
+              Every Vigilux product is designed, printed, and assembled in
+              house. Have a question about an order or about Phoenix? Ask the
+              person who builds it.
             </p>
 
             <div className="mt-8 flex gap-4 flex-wrap">
               <Link href="/contact" className="vx-btn vx-btn-primary">
                 Contact
               </Link>
-              <Link href="/shop" className="vx-btn">
-                Shop EDC
+              <Link href="/about" className="vx-btn">
+                About Vigilux
               </Link>
             </div>
           </div>
