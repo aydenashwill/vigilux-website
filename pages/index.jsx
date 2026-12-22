@@ -6,12 +6,13 @@ import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
 import { ReviewCard } from "../components/Reviews";
 import { getPublicReviews } from "../lib/reviews";
+import { H1, H2, LABEL, BODY, RULED, Kicker, PageKicker } from "../components/ui";
 
 const AREAS = [
   {
-    title: "Thermal ISR",
-    status: "Developmental system",
-    body: "Phoenix Overwatch, a low-SWaP thermal relay payload for small UAS with a rugged viewing and recording workflow.",
+    title: "Drone Thermal",
+    status: "Prototype in development",
+    body: "Phoenix Overwatch, a thermal camera payload and handheld viewer that adds thermal to DJI drones that shipped without it.",
     href: "/phoenix",
     cta: "Phoenix Overwatch",
   },
@@ -108,11 +109,9 @@ export default function Home({ reviews = [] }) {
 
           {/* Increased bottom padding to extend hero down the page */}
           <div className="mx-auto max-w-6xl px-6 pt-20 pb-32 sm:pt-28 sm:pb-44">
-            <p className="text-sm tracking-[0.2em] uppercase text-white/80">
-              The Light That Never Sleeps
-            </p>
+            <PageKicker>The Light That Never Sleeps</PageKicker>
 
-            <h1 className="mt-4 max-w-5xl text-4xl font-semibold tracking-tight sm:text-5xl [text-wrap:balance]">
+            <h1 className={H1}>
               Technology Development for the Field
             </h1>
 
@@ -125,50 +124,30 @@ export default function Home({ reviews = [] }) {
               <a href="#development" className="vx-btn vx-btn-primary">
                 What We Build
               </a>
-              <Link href="/phoenix" className="vx-btn">
-                Phoenix Overwatch
-              </Link>
               <Link href="/shop" className="vx-btn">
                 Shop EDC
               </Link>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs tracking-wide text-white/80">
-                Engineering-first
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs tracking-wide text-white/80">
-                Validation-driven
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs tracking-wide text-white/80">
-                No hype
-              </span>
             </div>
           </div>
         </section>
 
         {/* DEVELOPMENT AREAS */}
-        <section id="development" className="vx-container pt-20 pb-20 scroll-mt-24">
-          <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-            What We Build
-          </h2>
+        <section id="development" className="vx-container pt-20 scroll-mt-24">
+          <Kicker>Development</Kicker>
+          <h2 className={H2}>What We Build</h2>
           <p className="mt-3 vx-muted max-w-3xl">
             One engineer, one bench, and a bias for working hardware. These are
             the areas Vigilux is developing, with an honest status on each.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
             {AREAS.map((a) => (
-              <div key={a.title} className="vx-card p-6 flex flex-col">
-                <div className="flex items-center justify-between gap-4 flex-wrap">
-                  <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                    {a.title}
-                  </div>
-                  <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-white/70">
-                    {a.status}
-                  </span>
+              <div key={a.title} className={`${RULED} flex flex-col`}>
+                <div className="text-xs uppercase tracking-[0.18em] text-brand">
+                  {a.status}
                 </div>
-                <p className="mt-3 text-white/75 leading-relaxed flex-1">{a.body}</p>
+                <div className={`mt-3 ${LABEL}`}>{a.title}</div>
+                <p className={`${BODY} flex-1`}>{a.body}</p>
                 {a.href && (
                   <Link href={a.href} className="mt-4 text-brand hover:underline">
                     {a.cta} &rarr;
@@ -180,29 +159,25 @@ export default function Home({ reviews = [] }) {
         </section>
 
         {/* HOW WE WORK */}
-        <section className="vx-container pb-20">
-          <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-            How We Work
-          </h2>
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <section className="vx-container pt-16 sm:pt-24">
+          <Kicker>Approach</Kicker>
+          <h2 className={H2}>How We Work</h2>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {PRINCIPLES.map(([title, text]) => (
-              <div key={title} className="vx-card p-6">
-                <div className="text-sm uppercase tracking-[0.18em] text-white/80">
-                  {title}
-                </div>
-                <p className="mt-3 text-white/75 leading-relaxed">{text}</p>
+              <div key={title} className={RULED}>
+                <div className={LABEL}>{title}</div>
+                <p className={BODY}>{text}</p>
               </div>
             ))}
           </div>
         </section>
 
         {/* EDC GEAR */}
-        <section className="vx-container pb-20">
+        <section className="vx-container pt-16 sm:pt-24 pb-20">
           <div className="flex items-end justify-between gap-6 flex-wrap">
             <div>
-              <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-                EDC Gear
-              </h2>
+              <Kicker>Shop</Kicker>
+              <h2 className={H2}>EDC Gear</h2>
               <p className="mt-3 vx-muted max-w-3xl">
                 The same bench also turns out holsters, mounts, and carry gear.
                 Designed, printed, and tested in house. Small batches, made to
@@ -215,16 +190,18 @@ export default function Home({ reviews = [] }) {
             </Link>
           </div>
 
-          <figure className="mt-8 vx-card overflow-hidden">
-            <img
-              src="/images/home/edc-bench.jpg"
-              alt="Vigilux IWB sidecar holster with mag carrier on the workbench beside Vigilux stickers and a shipping box"
-              className="w-full h-auto"
-              width={1600}
-              height={1066}
-              loading="lazy"
-            />
-            <figcaption className="px-6 py-3 text-xs text-white/60">
+          <figure className="mt-8">
+            <div className="overflow-hidden border border-white/10">
+              <img
+                src="/images/home/edc-bench.jpg"
+                alt="Vigilux IWB sidecar holster with mag carrier on the workbench beside Vigilux stickers and a shipping box"
+                className="w-full h-auto"
+                width={1600}
+                height={1066}
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs text-white/50">
               Shown with a printed test-fit model, not a firearm.
             </figcaption>
           </figure>
@@ -239,9 +216,8 @@ export default function Home({ reviews = [] }) {
         {/* CUSTOMER REVIEWS (only once there are approved reviews) */}
         {reviews.length > 0 && (
           <section className="vx-container pb-20">
-            <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-              From Our Customers
-            </h2>
+            <Kicker>Reviews</Kicker>
+            <h2 className={H2}>From Our Customers</h2>
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
               {reviews.map((r) => (
                 <ReviewCard key={r.id} review={r} showProduct />
@@ -252,26 +228,21 @@ export default function Home({ reviews = [] }) {
 
         {/* CONTACT CTA */}
         <section className="vx-container pb-24">
-          <div className="vx-card p-10 md:p-12 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-black via-black/90 to-black" />
+          <div className="border-t border-white/15 pt-10">
+            <Kicker>Contact</Kicker>
+            <h2 className={H2}>Have a Problem Worth Building For?</h2>
+            <p className="mt-3 vx-muted max-w-2xl">
+              Integration work, a prototype you need stood up, or a question
+              about an order. Start a conversation.
+            </p>
 
-            <div className="relative z-10">
-              <h2 className="text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]">
-                Have a Problem Worth Building For?
-              </h2>
-              <p className="mt-3 text-white/75 leading-relaxed max-w-2xl">
-                Integration work, a prototype you need stood up, or a question
-                about an order. Start a conversation.
-              </p>
-
-              <div className="mt-7 flex gap-4 flex-wrap">
-                <Link href="/contact" className="vx-btn vx-btn-primary">
-                  Contact
-                </Link>
-                <Link href="/shop" className="vx-btn">
-                  Shop EDC
-                </Link>
-              </div>
+            <div className="mt-8 flex gap-4 flex-wrap">
+              <Link href="/contact" className="vx-btn vx-btn-primary">
+                Contact
+              </Link>
+              <Link href="/shop" className="vx-btn">
+                Shop EDC
+              </Link>
             </div>
           </div>
         </section>

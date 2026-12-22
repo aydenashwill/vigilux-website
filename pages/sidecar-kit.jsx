@@ -2,6 +2,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { getProduct, formatPrice, isBuyable } from "../data/products";
+import { H2, LABEL, BODY, RULED, Kicker, PageKicker } from "../components/ui";
 
 const BENEFITS = [
   {
@@ -40,14 +41,6 @@ const FINISHES = [
   ["Brown", "linear-gradient(135deg,#6b4a2f,#3f2a1a)"],
 ];
 
-function Eyebrow({ children }) {
-  return (
-    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55">
-      {children}
-    </span>
-  );
-}
-
 export default function SidecarKit() {
   const product = getProduct("sidecar-conversion-kit");
   const buyable = product && isBuyable(product);
@@ -70,7 +63,7 @@ export default function SidecarKit() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div>
               <div className="flex items-center gap-4 flex-wrap">
-                <Eyebrow>Sidecar Conversion Kit</Eyebrow>
+                <PageKicker>Sidecar Conversion Kit</PageKicker>
                 <span className="border border-white/15 px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-white/70">
                   {buyable ? formatPrice(product.price) : "Drop 01 · Coming soon"}
                 </span>
@@ -120,11 +113,11 @@ export default function SidecarKit() {
           </div>
 
           {/* BENEFITS */}
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 border-y border-white/10 divide-y md:divide-y-0 md:divide-x divide-white/10">
-            {BENEFITS.map((b, i) => (
-              <div key={b.title} className={["py-8", i === 0 ? "md:pr-7" : "md:px-7"].join(" ")}>
-                <h3 className="font-heading uppercase tracking-[0.06em] text-xl">{b.title}</h3>
-                <p className="mt-3 text-white/65 leading-relaxed">{b.body}</p>
+          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3">
+            {BENEFITS.map((b) => (
+              <div key={b.title} className={RULED}>
+                <h3 className={LABEL}>{b.title}</h3>
+                <p className={BODY}>{b.body}</p>
               </div>
             ))}
           </div>
@@ -151,18 +144,16 @@ export default function SidecarKit() {
               </figcaption>
             </figure>
             <div>
-              <Eyebrow>What&apos;s in the box</Eyebrow>
-              <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-6xl">
-                Built to bolt on.
-              </h2>
+              <Kicker>What&apos;s in the Box</Kicker>
+              <h2 className={H2}>Built to Bolt On</h2>
               <ul className="mt-8 border-t border-white/10">
                 {PARTS.map(([name, desc]) => (
                   <li
                     key={name}
                     className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-1 sm:gap-5 py-4 border-b border-white/10 items-baseline"
                   >
-                    <b className="font-heading uppercase tracking-[0.04em] text-lg">{name}</b>
-                    <span className="text-white/65">{desc}</span>
+                    <b className={`font-normal ${LABEL}`}>{name}</b>
+                    <span className="text-white/70">{desc}</span>
                   </li>
                 ))}
               </ul>
@@ -172,16 +163,14 @@ export default function SidecarKit() {
 
         {/* FIT */}
         <section className="vx-container pt-24 md:pt-28">
-          <div className="vx-card p-8 md:p-12">
-            <Eyebrow>Will it fit</Eyebrow>
-            <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-6xl">
-              Made for holsters we didn&apos;t make.
-            </h2>
-            <p className="mt-6 max-w-2xl border-l-2 border-white/60 pl-5 text-lg text-white/90">
+          <div className="border-t border-white/15 pt-10">
+            <Kicker>Will It Fit</Kicker>
+            <h2 className={H2}>Made for Holsters We Didn&apos;t Make</h2>
+            <p className="mt-6 max-w-2xl border-l-2 border-brand pl-5 text-lg text-white/90">
               If your holster has a flat flange outside the gun channel, it can
               take the kit.
             </p>
-            <p className="mt-5 max-w-2xl text-white/65 leading-relaxed">
+            <p className="mt-5 max-w-2xl text-white/70 leading-relaxed">
               Same holster, same retention, now carrying a full spare mag high
               and tight beside the slide. Not sure about yours?{" "}
               <Link
@@ -196,18 +185,16 @@ export default function SidecarKit() {
 
         {/* INSTALL */}
         <section id="install" className="vx-container pt-24 md:pt-28 scroll-mt-24">
-          <Eyebrow>Install</Eyebrow>
-          <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-6xl">
-            Mark. Drill. Bolt. Carry.
-          </h2>
-          <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <Kicker>Install</Kicker>
+          <h2 className={H2}>Mark. Drill. Bolt. Carry.</h2>
+          <ol className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             {STEPS.map(([title, body], i) => (
-              <li key={title} className="vx-card p-6">
-                <div className="text-xs font-semibold tracking-[0.14em] text-white/50">
+              <li key={title} className={RULED}>
+                <div className="font-heading text-sm font-semibold tracking-[0.2em] text-brand">
                   0{i + 1}
                 </div>
-                <h3 className="mt-3 font-heading uppercase tracking-[0.06em] text-lg">{title}</h3>
-                <p className="mt-2 text-white/65 leading-relaxed">{body}</p>
+                <h3 className={`mt-3 ${LABEL}`}>{title}</h3>
+                <p className={BODY}>{body}</p>
               </li>
             ))}
           </ol>
@@ -225,20 +212,20 @@ export default function SidecarKit() {
 
         {/* COMPLETE HOLSTER */}
         <section className="vx-container pt-24 md:pt-28">
-          <div className="vx-card p-8 md:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <img
-              src="/images/products/holster/holster-01-front.jpg"
-              alt="Complete Vigilux IWB sidecar holster with mag carrier and claw installed"
-              width="1600"
-              height="1066"
-              className="w-full h-auto"
-            />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div className="overflow-hidden border border-white/10">
+              <img
+                src="/images/products/holster/holster-01-front.jpg"
+                alt="Complete Vigilux IWB sidecar holster with mag carrier and claw installed"
+                width="1600"
+                height="1066"
+                className="w-full h-auto"
+              />
+            </div>
             <div>
-              <Eyebrow>Rather skip the drill</Eyebrow>
-              <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-5xl">
-                Buy the complete holster.
-              </h2>
-              <p className="mt-5 text-white/75 leading-relaxed max-w-xl">
+              <Kicker>Rather Skip the Drill</Kicker>
+              <h2 className={H2}>Buy the Complete Holster</h2>
+              <p className="mt-3 vx-muted leading-relaxed max-w-xl">
                 {holster ? formatPrice(holster.price) + ". " : ""}We build the
                 whole rig for your pistol, with the mag carrier and claw already
                 installed. Fits for the SIG P365 XL, X-Macro, and Fuse, Glock
@@ -256,21 +243,17 @@ export default function SidecarKit() {
 
         {/* COLORS */}
         <section className="vx-container pt-24 md:pt-28">
-          <Eyebrow>Colors</Eyebrow>
-          <h2 className="mt-4 font-heading uppercase leading-[0.95] text-4xl md:text-6xl">
-            Match your gear.
-          </h2>
-          <p className="mt-5 text-white/65">
+          <Kicker>Colors</Kicker>
+          <h2 className={H2}>Match Your Gear</h2>
+          <p className="mt-3 vx-muted">
             Every part is designed and printed in house. Three colors, no
             upcharge.
           </p>
           <div className="mt-10 grid grid-cols-3 gap-4 max-w-3xl">
             {FINISHES.map(([name, bg]) => (
-              <div key={name} className="vx-card overflow-hidden">
-                <div className="aspect-[3/2]" style={{ background: bg }} />
-                <div className="px-4 py-3">
-                  <b className="font-heading uppercase tracking-[0.04em]">{name}</b>
-                </div>
+              <div key={name}>
+                <div className="aspect-[3/2] border border-white/10" style={{ background: bg }} />
+                <div className={`mt-3 ${LABEL}`}>{name}</div>
               </div>
             ))}
           </div>
@@ -280,7 +263,7 @@ export default function SidecarKit() {
         <section className="mt-28 border-t border-white/10 relative overflow-hidden">
           <div className="absolute left-1/2 top-0 w-[900px] max-w-[140%] aspect-square -translate-x-1/2 -translate-y-[45%] [background:radial-gradient(closest-side,rgba(210,214,222,0.13),transparent_70%)]" />
           <div className="vx-container relative py-24 text-center">
-            <Eyebrow>Vigilux · Drop 01</Eyebrow>
+            <div className="flex justify-center"><Kicker>Vigilux · Drop 01</Kicker></div>
             <h2 className="mt-5 font-heading uppercase leading-[0.95] text-5xl md:text-7xl">
               Your holster. <span className="vx-chrome">Upgraded.</span>
             </h2>

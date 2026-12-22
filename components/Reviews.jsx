@@ -16,7 +16,7 @@ function when(iso) {
 
 export function ReviewCard({ review, showProduct = false }) {
   return (
-    <div className="vx-card p-6 h-full flex flex-col">
+    <div className="border-t border-white/15 pt-5 h-full flex flex-col">
       <Stars rating={review.rating} className="text-lg" />
       <p className="mt-3 text-white/85 leading-relaxed whitespace-pre-line">{review.text}</p>
       <p className="mt-auto pt-4 text-sm text-white/55">

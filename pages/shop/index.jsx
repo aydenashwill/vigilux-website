@@ -3,6 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 import ProductCard from "../../components/ProductCard";
 import { products } from "../../data/products";
+import { H1, H2, Kicker, PageKicker } from "../../components/ui";
 
 export default function Shop() {
   return (
@@ -16,37 +17,33 @@ export default function Shop() {
       </Head>
 
       <main className="bg-black text-white">
-        <section className="vx-container pt-16 pb-10">
-          <p className="vx-hero-kicker">Vigilux Gear</p>
-          <h1 className="mt-4 font-heading uppercase tracking-[0.10em] text-4xl md:text-5xl">
-            EDC Gear
-          </h1>
-          <p className="mt-5 vx-muted max-w-2xl text-base md:text-lg leading-relaxed">
+        <section className="vx-container pt-16 pb-4">
+          <PageKicker>Vigilux Gear</PageKicker>
+          <h1 className={H1}>EDC Gear</h1>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
             Holsters, mounts, and EDC gear. Designed, printed, and tested in
             house. Small batches, made to order.
           </p>
         </section>
 
         {/* FEATURED: SIDECAR KIT */}
-        <section className="vx-container pb-10">
-          <div className="vx-card overflow-hidden grid grid-cols-1 md:grid-cols-2">
-            <img
-              src="/images/sidecar/photos/kit-01-parts.jpg"
-              alt="Vigilux Sidecar Conversion Kit"
-              className="w-full h-full object-cover"
-            />
-            <div className="p-6 sm:p-8 flex flex-col justify-center">
-              <div className="text-sm uppercase tracking-[0.18em] text-brand">
-                Featured
-              </div>
-              <h2 className="mt-3 font-heading uppercase tracking-[0.06em] text-2xl md:text-3xl">
-                Sidecar Conversion Kit
-              </h2>
-              <p className="mt-3 text-white/75 leading-relaxed">
+        <section className="vx-container pt-12 sm:pt-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-center">
+            <div className="overflow-hidden border border-white/10">
+              <img
+                src="/images/sidecar/photos/kit-01-parts.jpg"
+                alt="Vigilux Sidecar Conversion Kit"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <Kicker>Featured</Kicker>
+              <h2 className={H2}>Sidecar Conversion Kit</h2>
+              <p className="mt-3 vx-muted leading-relaxed">
                 Bolt a spare-mag carrier and a concealment claw onto the appendix
                 holster you already own.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/shop/sidecar-conversion-kit" className="vx-btn vx-btn-primary">
                   Shop the Kit
                 </Link>
@@ -58,11 +55,10 @@ export default function Shop() {
           </div>
         </section>
 
-        <section className="vx-container pb-24">
-          <h2 className="mb-6 text-sm uppercase tracking-[0.18em] text-white/80">
-            All Products
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <section className="vx-container pt-16 sm:pt-24 pb-24">
+          <Kicker>Shop</Kicker>
+          <h2 className={H2}>All Products</h2>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {products.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}

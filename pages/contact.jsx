@@ -1,6 +1,7 @@
 // pages/contact.jsx
 import Head from "next/head";
 import { useRouter } from "next/router";
+import { H1, H2, LABEL, BODY, RULED, Kicker, PageKicker } from "../components/ui";
 
 const EMAIL_PRESIDENT = "aydenashwill@vigilux.co";
 
@@ -14,7 +15,7 @@ const FIT_CHECK_BODY = [
 function Bullet({ children }) {
   return (
     <li className="flex gap-3">
-      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />
+      <span className="mt-[0.7em] h-px w-4 shrink-0 bg-brand" aria-hidden="true" />
       <span>{children}</span>
     </li>
   );
@@ -54,13 +55,9 @@ export default function Contact() {
           </div>
 
           <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-            <p className="text-sm tracking-[0.2em] uppercase text-white/80">
-              Contact
-            </p>
+            <PageKicker>Contact</PageKicker>
 
-            <h1 className="mt-4 max-w-5xl text-4xl font-semibold tracking-tight sm:text-5xl [text-wrap:balance]">
-              Contact Vigilux
-            </h1>
+            <h1 className={H1}>Contact Vigilux</h1>
 
             <p className="mt-5 max-w-3xl lg:max-w-4xl text-base leading-relaxed text-white/85 sm:text-lg [text-wrap:pretty]">
               For engineering and technical evaluation discussions, contact the President directly.
@@ -73,24 +70,25 @@ export default function Contact() {
 
         {/* CONTACT ROUTING */}
         <section className="vx-container py-16 sm:py-20">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <Kicker>Reach Us</Kicker>
+          <h2 className={H2}>Pick the Right Route</h2>
+
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
             {/* HOLSTER / EDC */}
             <article
               className={[
-                "vx-card p-6",
-                fromEdc ? "order-first border-brand/60" : "order-last",
+                "border-t pt-5",
+                fromEdc ? "order-first border-brand" : "order-last border-white/15",
               ].join(" ")}
             >
-              <div className="text-sm uppercase tracking-[0.18em] text-white/70">
-                Holster Fit Check &amp; EDC Orders
-              </div>
+              <div className={LABEL}>Holster Fit Check &amp; EDC Orders</div>
 
-              <p className="mt-3 text-white/80 leading-relaxed">
+              <p className={BODY}>
                 Not sure the Sidecar Conversion Kit fits your holster, or have a question about an order? Send a photo.
               </p>
 
               <a
-                className="mt-4 inline-block text-lg text-white hover:underline"
+                className="mt-4 inline-block text-brand hover:underline break-all"
                 href={`mailto:${EMAIL_PRESIDENT}?subject=${encodeURIComponent(
                   edcSubject
                 )}&body=${encodeURIComponent(FIT_CHECK_BODY)}`}
@@ -100,19 +98,17 @@ export default function Contact() {
             </article>
 
             {/* TECH DISCUSSION */}
-            <article className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/70">
-                Technical Evaluation
-              </div>
+            <article className={RULED}>
+              <div className={LABEL}>Technical Evaluation</div>
 
-              <p className="mt-3 text-white/80 leading-relaxed">
+              <p className={BODY}>
                 System architecture, integration constraints, validation approach, and technical alignment.
               </p>
 
               <a
-                className="mt-4 inline-block text-lg text-white hover:underline"
+                className="mt-4 inline-block text-brand hover:underline break-all"
                 href={`mailto:${EMAIL_PRESIDENT}?subject=${encodeURIComponent(
-                  "Vigilux — Technical Evaluation"
+                  "Vigilux Technical Evaluation"
                 )}`}
               >
                 {EMAIL_PRESIDENT}
@@ -120,48 +116,51 @@ export default function Contact() {
             </article>
 
             {/* DEMO / PROCUREMENT */}
-            <article className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/70">
-                Demos, Partnerships &amp; Procurement
-              </div>
+            <article className={RULED}>
+              <div className={LABEL}>Demos, Partnerships &amp; Procurement</div>
 
-              <p className="mt-3 text-white/80 leading-relaxed">
+              <p className={BODY}>
                 Demo scheduling, partnerships, procurement inquiries, and general contact.
               </p>
 
               <a
-                className="mt-4 inline-block text-lg text-white hover:underline"
+                className="mt-4 inline-block text-brand hover:underline break-all"
                 href={`mailto:${EMAIL_PRESIDENT}?subject=${encodeURIComponent(
-                  "Vigilux — Demos / Partnerships / Procurement"
+                  "Vigilux Demos / Partnerships / Procurement"
                 )}`}
               >
                 {EMAIL_PRESIDENT}
               </a>
             </article>
           </div>
+        </section>
 
-          {/* WHAT TO INCLUDE: one block per kind of inquiry */}
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className={["vx-card p-6", fromEdc ? "order-first border-brand/60" : "order-last"].join(" ")}>
-              <div className="text-sm uppercase tracking-[0.18em] text-white/70">
-                What to include: holster fit check
-              </div>
-              <ul className="mt-4 space-y-3 text-white/80">
+        {/* WHAT TO INCLUDE: one block per kind of inquiry */}
+        <section className="vx-container pb-16 sm:pb-24">
+          <Kicker>Before You Write</Kicker>
+          <h2 className={H2}>What to Include</h2>
+
+          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
+            <div
+              className={[
+                "border-t pt-5",
+                fromEdc ? "order-first border-brand" : "order-last border-white/15",
+              ].join(" ")}
+            >
+              <div className={LABEL}>Holster fit check</div>
+              <ul className="mt-4 space-y-3 text-white/70">
                 <Bullet>A photo of your current holster</Bullet>
                 <Bullet>Holster manufacturer</Bullet>
                 <Bullet>Holster model</Bullet>
               </ul>
             </div>
 
-            <div className="vx-card p-6">
-              <div className="text-sm uppercase tracking-[0.18em] text-white/70">
-                What to include: thermal and Phoenix inquiries
-              </div>
-              <ul className="mt-4 space-y-3 text-white/80">
-                <Bullet>Your organization and intended use case</Bullet>
-                <Bullet>Platform details (UAS type, mounting constraints, power)</Bullet>
-                <Bullet>Desired video path (CVBS baseline vs IP)</Bullet>
-                <Bullet>Timeline and evaluation goals</Bullet>
+            <div className={RULED}>
+              <div className={LABEL}>Phoenix and thermal inquiries</div>
+              <ul className="mt-4 space-y-3 text-white/70">
+                <Bullet>The drone you fly (make and model)</Bullet>
+                <Bullet>What you want to use thermal for</Bullet>
+                <Bullet>Your timeline</Bullet>
               </ul>
             </div>
           </div>

@@ -2,19 +2,7 @@
 import Head from "next/head";
 import Link from "next/link";
 
-// One heading style for every section on the page (matches the homepage sections).
-const H2 = "mt-4 text-2xl md:text-3xl font-heading uppercase tracking-[0.14em]";
-const LABEL = "text-sm uppercase tracking-[0.18em] text-white/90";
-const BODY = "mt-2 text-white/70 leading-relaxed";
-
-function Kicker({ children }) {
-  return (
-    <div className="flex items-center gap-3">
-      <span className="h-px w-10 bg-brand" aria-hidden="true" />
-      <p className="text-sm tracking-[0.2em] uppercase text-brand">{children}</p>
-    </div>
-  );
-}
+import { H1, H2, LABEL, BODY, RULED, Kicker, PageKicker } from "../components/ui";
 
 const STEPS = [
   [
@@ -60,11 +48,9 @@ export default function Phoenix() {
             </div>
 
             <div>
-              <p className="text-sm tracking-[0.2em] uppercase text-white/80">
-                Phoenix Overwatch
-              </p>
+              <PageKicker>Phoenix Overwatch</PageKicker>
 
-              <h1 className="mt-4 max-w-5xl text-4xl font-semibold tracking-tight sm:text-5xl [text-wrap:balance]">
+              <h1 className={H1}>
                 Add Thermal to the DJI Drone You Already Own
               </h1>
 
@@ -138,7 +124,7 @@ export default function Phoenix() {
 
           <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
             {STEPS.map(([num, title, body]) => (
-              <div key={num} className="border-t border-white/15 pt-5">
+              <div key={num} className={RULED}>
                 <div className="font-heading text-sm font-semibold tracking-[0.2em] text-brand">
                   {num}
                 </div>
