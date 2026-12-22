@@ -125,6 +125,45 @@ export default function Phoenix() {
           </div>
         </section>
 
+        {/* AIR UNIT ASSEMBLY (CAD animation) */}
+        <section className="vx-container pt-16 sm:pt-20">
+          <div className="vx-card overflow-hidden">
+            <video
+              className="block w-full h-auto bg-black motion-reduce:hidden"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/video/phoenix-assembly-poster.jpg"
+              width={1920}
+              height={1080}
+              aria-label="CAD animation of the Phoenix air unit housing assembling: side cover, gimbal bracket, tilt servo, bottom plate, and lower housing closing around the camera body"
+            >
+              <source src="/video/phoenix-assembly.mp4" type="video/mp4" />
+            </video>
+            <img
+              src="/video/phoenix-assembly-poster.jpg"
+              alt="CAD view of the assembled Phoenix air unit housing with its gimbal bracket and tilt servo"
+              className="hidden w-full h-auto motion-reduce:block"
+              width={1920}
+              height={1080}
+              loading="lazy"
+            />
+            <div className="p-6">
+              <div className="text-sm uppercase tracking-[0.18em] text-white/80">
+                Air Unit Assembly
+              </div>
+              <p className="mt-3 text-white/75 leading-relaxed">
+                The air unit housing goes together from separate printed parts
+                around the camera body, with a single-axis tilt gimbal. Built to
+                be opened up and serviced.
+              </p>
+            </div>
+            <p className="px-6 pb-5 text-xs text-white/50">CAD animation.</p>
+          </div>
+        </section>
+
         {/* CAPABILITIES (merged from the former Capabilities page) */}
         <section id="capabilities" className="vx-container py-16 sm:py-20 scroll-mt-24">
           <p className="text-sm tracking-[0.2em] uppercase text-white/80">
