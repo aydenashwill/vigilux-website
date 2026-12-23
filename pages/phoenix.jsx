@@ -171,9 +171,44 @@ export default function Phoenix() {
           </div>
         </section>
 
-        {/* HANDHELD SOFTWARE */}
+        {/* HANDHELD ASSEMBLY */}
         <section className="vx-container pt-16 sm:pt-24">
           <Kicker>Handheld Viewer</Kicker>
+          <h2 className={H2}>Inside the Handheld</h2>
+          <p className="mt-3 vx-muted max-w-3xl">
+            The touchscreen and the computer that runs it sit in one printed
+            case, closed with screws so it can be opened and serviced.
+          </p>
+
+          <div className="mt-8 overflow-hidden border border-white/10">
+            <video
+              className="block w-full h-auto bg-black motion-reduce:hidden"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/video/phoenix-handheld-assembly-poster.jpg"
+              width={1600}
+              height={900}
+              aria-label="CAD animation of the Phoenix handheld viewer assembling: computer board, touchscreen, top cover, rear bracket, screws, and a module sliding into the side of the case"
+            >
+              <source src="/video/phoenix-handheld-assembly.mp4" type="video/mp4" />
+            </video>
+            <img
+              src="/video/phoenix-handheld-assembly-poster.jpg"
+              alt="CAD view of the assembled Phoenix handheld viewer with its touchscreen and side module"
+              className="hidden w-full h-auto motion-reduce:block"
+              width={1600}
+              height={900}
+              loading="lazy"
+            />
+          </div>
+        </section>
+
+        {/* HANDHELD SOFTWARE */}
+        <section className="vx-container pt-16 sm:pt-24">
+          <Kicker>Software</Kicker>
           <h2 className={H2}>What You See on the Screen</h2>
 
           <div className="mt-8 overflow-hidden border border-white/10">
