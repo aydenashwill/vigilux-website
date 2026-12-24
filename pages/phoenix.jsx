@@ -153,19 +153,19 @@ export default function Phoenix() {
               loop
               playsInline
               preload="metadata"
-              poster="/video/phoenix-assembly-poster.jpg"
-              width={1920}
-              height={1080}
-              aria-label="CAD animation of the Phoenix air unit housing assembling: side cover, gimbal bracket, tilt servo, base plate, and lower housing closing around the camera body"
+              poster="/video/phoenix-air-assembly-poster.jpg"
+              width={1600}
+              height={900}
+              aria-label="CAD animation of the Phoenix air unit: the housing opens into its separate parts and internal components, then closes back up into the assembled pod"
             >
-              <source src="/video/phoenix-assembly.mp4" type="video/mp4" />
+              <source src="/video/phoenix-air-assembly.mp4" type="video/mp4" />
             </video>
             <img
-              src="/video/phoenix-assembly-poster.jpg"
-              alt="CAD view of the assembled Phoenix air unit housing with its gimbal bracket and tilt servo"
+              src="/video/phoenix-air-assembly-poster.jpg"
+              alt="CAD view of the assembled Phoenix air unit with the camera lens on the front face"
               className="hidden w-full h-auto motion-reduce:block"
-              width={1920}
-              height={1080}
+              width={1600}
+              height={900}
               loading="lazy"
             />
           </div>
