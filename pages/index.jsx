@@ -109,11 +109,11 @@ export default function Home({ reviews = [] }) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div className="overflow-hidden border border-white/10">
               <img
-                src="/images/phoenix/system-bench.jpg"
-                alt="Phoenix handheld viewer with its radio and two antennas, beside the thermal air unit on the workbench"
+                src="/images/phoenix/handheld-bench.jpg"
+                alt="Phoenix Overwatch handheld viewer on the workbench with its touchscreen, radio and two antennas"
                 className="w-full h-auto"
-                width={1600}
-                height={1201}
+                width={1800}
+                height={1352}
                 loading="lazy"
               />
             </div>

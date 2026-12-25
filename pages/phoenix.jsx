@@ -39,11 +39,11 @@ export default function Phoenix() {
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 py-12 sm:py-16 lg:grid-cols-2 lg:gap-10 lg:py-24">
             <div className="lg:order-last">
               <img
-                src="/images/phoenix/ground-station.jpg"
-                alt="Phoenix Overwatch handheld viewer with touchscreen, side-mounted radio with two antennas, and a red guarded switch"
+                src="/images/phoenix/handheld-angle.jpg"
+                alt="Phoenix Overwatch handheld viewer on the workbench: touchscreen in a black printed case with the radio and two antennas mounted on the right side"
                 className="w-full h-auto"
                 width={1800}
-                height={1226}
+                height={1352}
               />
             </div>
 
@@ -81,11 +81,11 @@ export default function Phoenix() {
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
             <figure>
               <img
-                src="/images/phoenix/air-unit-front.jpg"
-                alt="Front of the Phoenix air unit: black printed housing with the thermal lens centered and an antenna on each side"
+                src="/images/phoenix/air-unit-cad.jpg"
+                alt="CAD view of the Phoenix air unit: camera housing with the thermal lens on the front face, hung from its tilt bracket"
                 className="w-full h-auto"
                 width={1600}
-                height={1201}
+                height={1200}
                 loading="lazy"
               />
               <figcaption className="mt-4">
@@ -99,11 +99,11 @@ export default function Phoenix() {
 
             <figure>
               <img
-                src="/images/phoenix/system-bench.jpg"
-                alt="Phoenix handheld viewer with its radio and two antennas, beside the air unit on the workbench"
+                src="/images/phoenix/handheld-front.jpg"
+                alt="Front of the Phoenix handheld viewer with the Guardian interface on its touchscreen, radio and two antennas on the right, and a red guarded power switch on the left"
                 className="w-full h-auto"
-                width={1600}
-                height={1201}
+                width={1800}
+                height={1352}
                 loading="lazy"
               />
               <figcaption className="mt-4">
