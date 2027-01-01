@@ -3,6 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 
 import { H1, H2, LABEL, BODY, RULED, Kicker, PageKicker } from "../components/ui";
+import ThermalPalettes from "../components/ThermalPalettes";
 
 const STEPS = [
   [
@@ -211,30 +212,74 @@ export default function Phoenix() {
           <Kicker>Software</Kicker>
           <h2 className={H2}>What You See on the Screen</h2>
 
-          <div className="mt-8 overflow-hidden border border-white/10">
-            <img
-              src="/images/phoenix/ground-ui.png"
-              alt="Phoenix handheld display showing a thermal view with link status, palette scale, and touch buttons for palette, zoom, detail, track, snap, and record"
-              className="w-full h-auto"
-              loading="lazy"
-            />
-          </div>
-          <p className="mt-3 text-xs text-white/50">Screen image simulated.</p>
+          <p className="mt-3 vx-muted max-w-3xl">
+            Real captures from the handheld, taken at night. Tap a palette to
+            see the same scene the way each one shows it.
+          </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-2">
-            <div>
-              <div className={LABEL}>Live Thermal Display</div>
-              <p className={BODY}>
-                Six color palettes, 1x to 4x digital zoom, and detail enhancement that
-                cleans up and sharpens the upscaled picture. Every control is one tap.
-              </p>
-            </div>
-            <div>
-              <div className={LABEL}>Hot Spot Tracking and Capture</div>
-              <p className={BODY}>
-                A reticle follows the hottest point in view. Link status and frame rate
-                stay on screen, and photos and video record straight to the handheld.
-              </p>
+          <div className="mt-8">
+            <ThermalPalettes />
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+            <figure>
+              <img
+                src="/images/phoenix/thermal/track.jpg"
+                alt="Phoenix handheld capture in Black Hot with the orange tracking reticle locked on a person waving in a driveway"
+                className="w-full h-auto border border-white/10"
+                width={1440}
+                height={1080}
+                loading="lazy"
+              />
+              <figcaption className="mt-4">
+                <div className={LABEL}>Hot Spot Tracking</div>
+                <p className={BODY}>
+                  A reticle follows the hottest point in view. Here it holds on a
+                  person in Black Hot, where heat shows dark.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <img
+                src="/images/phoenix/thermal/zoom-2x.jpg"
+                alt="Phoenix handheld capture at 2x digital zoom in Black Hot, the tracking reticle on a person standing in front of a house"
+                className="w-full h-auto border border-white/10"
+                width={1440}
+                height={1080}
+                loading="lazy"
+              />
+              <figcaption className="mt-4">
+                <div className={LABEL}>Zoom and Detail</div>
+                <p className={BODY}>
+                  1x to 4x digital zoom, shown here at 2x, with detail enhancement
+                  that cleans up and sharpens the upscaled picture.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="mt-12">
+            <div className={LABEL}>Recorded on the Handheld</div>
+            <p className={BODY}>
+              An unedited clip saved straight from the handheld. Photos and
+              video record with one tap.
+            </p>
+            <div className="mt-6 max-w-3xl overflow-hidden border border-white/10">
+              <video
+                className="block w-full h-auto bg-black"
+                controls
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/video/phoenix-thermal-clip-poster.jpg"
+                width={640}
+                height={480}
+                aria-label="Unedited Black Hot thermal recording from the Phoenix handheld: a person walks across a driveway in front of a house at night"
+              >
+                <source src="/video/phoenix-thermal-clip.mp4" type="video/mp4" />
+              </video>
             </div>
           </div>
         </section>
