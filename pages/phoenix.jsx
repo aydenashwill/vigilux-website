@@ -259,28 +259,59 @@ export default function Phoenix() {
             </figure>
           </div>
 
-          <div className="mt-12">
-            <div className={LABEL}>Recorded on the Handheld</div>
-            <p className={BODY}>
-              An unedited clip saved straight from the handheld. Photos and
-              video record with one tap.
-            </p>
-            <div className="mt-6 max-w-3xl overflow-hidden border border-white/10">
-              <video
-                className="block w-full h-auto bg-black"
-                controls
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/video/phoenix-thermal-clip-poster.jpg"
-                width={640}
-                height={480}
-                aria-label="Unedited Black Hot thermal recording from the Phoenix handheld: a person walks across a driveway in front of a house at night"
-              >
-                <source src="/video/phoenix-thermal-clip.mp4" type="video/mp4" />
-              </video>
-            </div>
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+            <figure>
+              <div className="overflow-hidden border border-white/10">
+                <video
+                  className="block w-full h-auto bg-black"
+                  controls
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster="/video/phoenix-truck-run-poster.jpg"
+                  width={960}
+                  height={720}
+                  aria-label="Thermal recording from the Phoenix handheld with the pod riding on a truck: the camera tilts up from the cab to the street, then the picture switches through White Hot, Black Hot, NVG and Hot Spot while driving past houses"
+                >
+                  <source src="/video/phoenix-truck-run.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption className="mt-4">
+                <div className={LABEL}>Tilt and Palettes on the Move</div>
+                <p className={BODY}>
+                  Recorded on the handheld with the pod riding on a truck. The
+                  camera tilts from the touchscreen and the palette changes on
+                  the fly.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div className="overflow-hidden border border-white/10">
+                <video
+                  className="block w-full h-auto bg-black"
+                  controls
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  poster="/video/phoenix-thermal-clip-poster.jpg"
+                  width={640}
+                  height={480}
+                  aria-label="Unedited Black Hot thermal recording from the Phoenix handheld: a person walks across a driveway in front of a house at night"
+                >
+                  <source src="/video/phoenix-thermal-clip.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption className="mt-4">
+                <div className={LABEL}>Recorded on the Handheld</div>
+                <p className={BODY}>
+                  An unedited clip saved straight from the handheld. Photos and
+                  video record with one tap.
+                </p>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
